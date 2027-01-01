@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blindspot-agent-evals"
+dynamic = ["version"]
+description = "Find identical browser-agent inputs that require different actions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Blindspot contributors" }]
+dependencies = []
+keywords = ["browser-agents", "evaluation", "observability"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+blindspot = "blindspot.cli:main"
+
+[tool.setuptools]
+packages = ["blindspot"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "blindspot.__version__"}
+
+[tool.setuptools.package-data]
+blindspot = ["report.html", "lab.html", "mini.json", "locks/*.json"]

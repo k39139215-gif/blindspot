@@ -1,0 +1,91 @@
+{
+  "observed_utc": "2026-12-31T07:53:35.182658+00:00",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "packages": {
+    "llama-cpp-python": null,
+    "ollama": "0.6.2",
+    "torch": "2.14.0",
+    "transformers": null,
+    "onnxruntime": "1.28.0",
+    "gpt4all": null,
+    "ctransformers": null
+  },
+  "commands": {
+    "ollama": false,
+    "llama-cli": false,
+    "llama-server": false,
+    "lms": false,
+    "foundry": false,
+    "gpt4all": false,
+    "local-ai": false
+  },
+  "locations": {
+    ".ollama/models": {
+      "status": "inspected",
+      "gguf": 0,
+      "safetensors": 0,
+      "pytorch_or_ggml": 0,
+      "genai_config": 0,
+      "large_ollama_blobs": 0,
+      "unreadable": 0
+    },
+    ".cache/huggingface": {
+      "status": "absent"
+    },
+    ".cache/lm-studio/models": {
+      "status": "absent"
+    },
+    ".lmstudio/models": {
+      "status": "absent"
+    },
+    "models": {
+      "status": "absent"
+    },
+    "Documents/Models": {
+      "status": "absent"
+    },
+    "Downloads": {
+      "status": "inspected",
+      "gguf": 0,
+      "safetensors": 0,
+      "pytorch_or_ggml": 0,
+      "genai_config": 0,
+      "large_ollama_blobs": 0,
+      "unreadable": 0
+    },
+    ".cache/llama.cpp": {
+      "status": "absent"
+    },
+    ".cache/gpt4all": {
+      "status": "absent"
+    },
+    ".cache/torch": {
+      "status": "absent"
+    },
+    "AppData/Local/nomic.ai/GPT4All": {
+      "status": "absent"
+    },
+    "AppData/Local/Programs/Ollama": {
+      "status": "absent"
+    },
+    "AppData/Local/Programs/LM Studio": {
+      "status": "absent"
+    },
+    "AppData/Local/llama.cpp": {
+      "status": "absent"
+    },
+    "AppData/Local/uv/cache": {
+      "status": "inspected",
+      "gguf": 0,
+      "safetensors": 0,
+      "pytorch_or_ggml": 0,
+      "genai_config": 0,
+      "large_ollama_blobs": 0,
+      "unreadable": 0
+    }
+  },
+  "scope": "Local file and package inventory only. No host or service queries.",
+  "model_calls": 0,
+  "network_requests": 0
+}

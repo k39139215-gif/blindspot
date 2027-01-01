@@ -1,0 +1,151 @@
+{
+  "status": "CAPTURED",
+  "adapter": "rust",
+  "metrics": {
+    "scope": "development only",
+    "expected": 124,
+    "captured": 124,
+    "excluded": 0,
+    "split_lf_sha256": "e5c4f23a3d4bb5554226a34e12be05c77719cf9b76183da1131a595174ceb7be",
+    "pin": {
+      "component": "AeroBrowse Rust SemanticPruner::prune(html, empty_base_url)",
+      "version": "0.2.0",
+      "revision": "7cf2888cba0e82c3964475939b78fb93861052e8",
+      "source_lf_sha256": "167d2e05978586f7e9968b5916b3e3fc72c75e71bc19452d63cb45ee602dfd5d",
+      "cargo_lock_lf_sha256": "842983ca26962d04b0c1bdef6bb5d3edffec9ca8c509074189346eeceda49690",
+      "contract": "full PrunedResult with action numbers bound by document order"
+    },
+    "parity": {
+      "action_bindings_and_envelope": 124,
+      "native_numeric_action_maps": 124,
+      "screenshots": 0,
+      "additional_tools_available": [],
+      "history_rows": 2,
+      "tool_observation_rows": 2
+    },
+    "score": {
+      "rows": 124,
+      "distinct": 76,
+      "best": 78,
+      "total": 124,
+      "lost": 46,
+      "conflict_count": 46
+    },
+    "vs_source": {
+      "new_pairs": 44,
+      "resolved_pairs": 0,
+      "persistent_pairs": 2
+    },
+    "families": {
+      "Availability": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Content": {
+        "rows": 10,
+        "distinct": 10,
+        "best": 10,
+        "total": 10,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Controls": {
+        "rows": 20,
+        "distinct": 18,
+        "best": 20,
+        "total": 20,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Destination": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Form data": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Hidden context": {
+        "rows": 4,
+        "distinct": 2,
+        "best": 2,
+        "total": 4,
+        "lost": 2,
+        "conflict_count": 2
+      },
+      "Presentation": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Relationships": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Semantics": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Structure": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Validation": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Widget state": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      }
+    }
+  },
+  "capture_lf_sha256": "df6c8f54c4a4e79d72fdb37a69d394ed325de68a080b4ac6fd407cfd420d3c58",
+  "provenance": {
+    "python": "3.14.4",
+    "platform": "Linux",
+    "source_sha256": "167d2e05978586f7e9968b5916b3e3fc72c75e71bc19452d63cb45ee602dfd5d",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "binary_sha256": "a249b1d8124e86e90fe868881f0b216175f06e1495212cf3f67ddf3466f1264e",
+    "harness_sha256": "1a0ca1c063069545a4a122ca6649bf32c67b538d1287c23e97fa19726559664c",
+    "repeat_identical": true,
+    "runs": 2,
+    "browser_launched": false
+  }
+}

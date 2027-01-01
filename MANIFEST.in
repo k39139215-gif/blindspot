@@ -1,0 +1,12 @@
+include README.md LICENSE
+recursive-include blindspot/locks *.json
+include blindspot/lab.html
+include blindspot/mini.json
+include blindspot/report.html
+recursive-include docs *.md
+recursive-include examples *.jsonl
+recursive-include tests *.py
+recursive-include tools *.py
+include .github/workflows/ci.yml
+recursive-include reference *.py
+recursive-include evidence *.json *.jsonl *.html *.txt *.md *.jpg

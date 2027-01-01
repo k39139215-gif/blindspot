@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "scope": "offline reward, label, inclusion, envelope and pair checks",
+  "tasks": {
+    "click-color": {
+      "seeds": 32,
+      "included": 32,
+      "excluded": 0,
+      "outcomes_checked_per_pass": 128,
+      "before": {
+        "rows": 32,
+        "best": 22,
+        "total": 32,
+        "lost": 10,
+        "distinct": 13,
+        "conflict_count": 7
+      },
+      "after": {
+        "rows": 32,
+        "best": 32,
+        "total": 32,
+        "lost": 0,
+        "distinct": 30,
+        "conflict_count": 0
+      },
+      "resolved_pairs": 24,
+      "persistent_pairs": 0,
+      "new_pairs": 0
+    },
+    "click-button": {
+      "seeds": 128,
+      "included": 71,
+      "excluded": 57,
+      "outcomes_checked_per_pass": 274,
+      "before": {
+        "rows": 71,
+        "best": 54,
+        "total": 71,
+        "lost": 17,
+        "distinct": 34,
+        "conflict_count": 13
+      },
+      "after": {
+        "rows": 71,
+        "best": 71,
+        "total": 71,
+        "lost": 0,
+        "distinct": 65,
+        "conflict_count": 0
+      },
+      "resolved_pairs": 39,
+      "persistent_pairs": 0,
+      "new_pairs": 0
+    },
+    "click-test-2": {
+      "seeds": 128,
+      "included": 128,
+      "excluded": 0,
+      "outcomes_checked_per_pass": 256,
+      "before": {
+        "rows": 128,
+        "best": 128,
+        "total": 128,
+        "lost": 0,
+        "distinct": 1,
+        "conflict_count": 0
+      },
+      "after": {
+        "rows": 128,
+        "best": 128,
+        "total": 128,
+        "lost": 0,
+        "distinct": 118,
+        "conflict_count": 0
+      },
+      "resolved_pairs": 0,
+      "persistent_pairs": 0,
+      "new_pairs": 0
+    }
+  },
+  "unique_branch_slots": 658
+}

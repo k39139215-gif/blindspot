@@ -1,0 +1,16 @@
+{
+  "adapter": "playwright",
+  "status": "NOT_RUN",
+  "pin": {
+    "component": "Playwright async Locator.aria_snapshot",
+    "version": "1.62.0",
+    "chromium": "151.0.7922.34",
+    "contract": "default ARIA YAML, fixture answer IDs supplied separately"
+  },
+  "installed_api": "(self, *, timeout: Union[float, datetime.timedelta, NoneType] = None, depth: Optional[int] = None, mode: Optional[Literal['ai', 'default']] = None, boxes: Optional[bool] = None) -> str",
+  "expected": 124,
+  "captured": 0,
+  "excluded": 124,
+  "score": null,
+  "reason": "No authorized Playwright Python async Locator for the 116 distinct fixture documents. The in-app locator API does not expose aria_snapshot. No browser launched or DOM snapshot substituted."
+}

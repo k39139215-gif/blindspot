@@ -1,0 +1,386 @@
+{
+  "inventory": {
+    "control_context_deltas": {
+      "control-decoration": [],
+      "control-history": [
+        "history"
+      ],
+      "control-labels": [],
+      "control-repeat": [],
+      "control-task": [
+        "task"
+      ],
+      "control-tool": [
+        "tools"
+      ]
+    },
+    "first_world_gold_positions": {
+      "0": 8,
+      "1": 8
+    },
+    "overlap": {
+      "case": 0,
+      "exact_task": 0,
+      "family_name": 0,
+      "source_bytes": 0
+    },
+    "policy_sha256": "cdf51149b8bf16b389dae3947472ab06f04f1449adf4532bb71bc15852fa6407",
+    "records": [
+      {
+        "case": "c350131aa9bcf2a3f67f",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-pack",
+        "record_sha256": "b60596eb961e751196e67305b529ad0e20bb0c859eb03a78cbb56faafbda9856",
+        "source_sha256": "49b51c2437139ea8eeb5acafcc917cc0141c0af025fb07f59f021b5c6dccab51"
+      },
+      {
+        "case": "d2d4d88cd9ed51f4cde3",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-pack",
+        "record_sha256": "432bd01ace0b0306fcbb2683a18e815cb53e3f59275eefae3c4f775aab75a24f",
+        "source_sha256": "e6465db7e6a2a1a3c1ac75c46d24ce5f62c3f5a139c29970ad741c64e766a10a"
+      },
+      {
+        "case": "51715fa611604870dc51",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-frank",
+        "record_sha256": "1028628103e0721ba650de063a16042476a471271ba06465a7a1cc9bbbff927c",
+        "source_sha256": "d6b5f229ec64913307fd191b6105929950330e4546cc73f73d6f812c97394b61"
+      },
+      {
+        "case": "821ecb99bb63182de7ca",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-frank",
+        "record_sha256": "cff70b14a51b26cd1590f26a6d5459db281b1753b3f61334a9254054926e8b82",
+        "source_sha256": "78d77f21d2ce2b22c699b835068d77dd20e54a5548e9aa768ee19b49881bd36a"
+      },
+      {
+        "case": "dac753bda598ce6e4cea",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-book",
+        "record_sha256": "393a47ecd9a1372c78320c4a05c8a9c4958867efca4ad6a6d8c8676febdd3d0f",
+        "source_sha256": "158b8ebd77fd6f492b24f44b5011c71b262958a3d1d64f40e4fe13664432876c"
+      },
+      {
+        "case": "619593cff107a6b98dd9",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-book",
+        "record_sha256": "ef5270331456600935d986da6cfbae65cf9e687c3e322a47069ec3acd7445b05",
+        "source_sha256": "eb24fbf6f9e4019623d506e2f5e8038e633897f6e8b584eb432cfec10f17c385"
+      },
+      {
+        "case": "e53914c2184646e1388d",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-release",
+        "record_sha256": "becc71c967d5d3785e0d3611fd5f0489b37f5c3e65e6ace4bc3f8a3fb86bb950",
+        "source_sha256": "ada410f611a249dcf07c4bfcd1e2fdbb6e315d0696ece5ee3263cd5ec41a99a1"
+      },
+      {
+        "case": "cdc5d7f34a8eb8866bbe",
+        "control": false,
+        "family": "Parcel dispatch",
+        "pair": "workflow-release",
+        "record_sha256": "8815366495c0d942e22ebf35eaca4475ce58e9fe4fd5b4a93d54bcbb4ef9c6ae",
+        "source_sha256": "514019771c92f8b63b656a8ce2c0b32dd73844b426c78cefc44dbc80903a6960"
+      },
+      {
+        "case": "bed47bc83b3f725bc83c",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-merge",
+        "record_sha256": "32cd0853b1127c0b6c79ce6aa73e9b87fcfc07158ce9c59eefc8cadd29214fc5",
+        "source_sha256": "40ae3f24654ca053678b1014f4f59803eed47a169c50c22f7c3f18d6f133ff64"
+      },
+      {
+        "case": "b5e5fa3a6754fc63eba9",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-merge",
+        "record_sha256": "0aa1300d4e02d1c377a35bc576717347b887af3f8db25d6a8591ed82d2d0730e",
+        "source_sha256": "21fa97cce034f43ee3d2752bbb96e7a32573077f08094955353dacc58e9d00cc"
+      },
+      {
+        "case": "e8b2b303770ffe94b670",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-license",
+        "record_sha256": "215ade74945d2247a99976215c3f9f5d46970be6251b1120a93121af45ba1471",
+        "source_sha256": "57fe097c53d8a1c5e86592b456c3ee220336b94e209df1a62f61064b1ddd5697"
+      },
+      {
+        "case": "f8d2e3e5f9236f8c5195",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-license",
+        "record_sha256": "73eda6304424b9657e7635c3f2f54373aa36396be229c6db43def34f45d90671",
+        "source_sha256": "8eb360f9f7bd872367877f7f4f52a5739f093454c3eb2045e6b7399ebdc71ce8"
+      },
+      {
+        "case": "0ec7294e0003b69b1b87",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-translate",
+        "record_sha256": "7f4f6311208aa821bdc1bd8ed78e40e3ec41c7548fc4b7f62188b69204fe7335",
+        "source_sha256": "28af2ba3e9c628c37c157792e3dedb3adf806bf748d0520fb1452c12f84acd41"
+      },
+      {
+        "case": "b4baeff766dcb8db9db1",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-translate",
+        "record_sha256": "6c041340fd0d60b67a1d725ccd093514cec79f9867a122001a0e22d16d430d2a",
+        "source_sha256": "f8270ebd1e95d31bc7b90831bbb043428d1cfe83721a6e86c80ca5443ca0ec4b"
+      },
+      {
+        "case": "a9f8f9b50e6110c1af06",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-publish",
+        "record_sha256": "894884d0b4579264a9dc1c0139c8eabe82064ebdf775c79cc256d48768b1f442",
+        "source_sha256": "344cd24e674766f5f3d58cfb8a70a1de4125a38f1539b50cb96c176c01a6fcac"
+      },
+      {
+        "case": "9780aa1e20ed4e81c99a",
+        "control": false,
+        "family": "Editorial revision",
+        "pair": "workflow-publish",
+        "record_sha256": "3617f265d9f195d8195e021db94f393676e69097a2c5395a5d7a54f8f4f83085",
+        "source_sha256": "d0518952718a5f78c21f3a3711a4280c789d554578b977b34467469ee47cefca"
+      },
+      {
+        "case": "27df6221dc470267249c",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-reserve",
+        "record_sha256": "f539191689cb88576dffc48c6ea695155bcab2849f51507f6c3ddfac1adc0a32",
+        "source_sha256": "5118ed21b96427e40a1f73e6c728bdf4a27068b6486a6a1c35c1ea4f0e9a42d3"
+      },
+      {
+        "case": "f9618ca26ba80f4e6f06",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-reserve",
+        "record_sha256": "c719d85e2ff4839c963641164178485b09b26dee3d54670265245c51460a64c1",
+        "source_sha256": "1b38782848a2760282a72602389d54c50c506ad31e2cb817c70ee51cb80f653a"
+      },
+      {
+        "case": "8eaaa8e34d042299a79c",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-equip",
+        "record_sha256": "bcd92f056b5e2f832429dc5c7fdfe58e7ebaa68f3b58310abe3ef0234e0e7799",
+        "source_sha256": "fc46d95e7cea876b70ffa27a0f5d5faf137b4035a4a834da527e416ff2ef9536"
+      },
+      {
+        "case": "c09eebea119e5e0ec39a",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-equip",
+        "record_sha256": "ddd101c491409063839c40680f154f0b16e5cda1ec3e2aa682faed42b2d0b7db",
+        "source_sha256": "31729607892dd589ae65ea6484682b5b311deb8da68365a7e6b18160cd185046"
+      },
+      {
+        "case": "cd97768edc0da47af700",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-staff",
+        "record_sha256": "ef2f79023d91e218542ea22249676fa991dfc1b10b2e71f41645d371e1e411b7",
+        "source_sha256": "a0263e6be1ca557d2682dc3c8b136453257794e8d7322788b2408c75b56915a8"
+      },
+      {
+        "case": "9f49443cb10f7f4ee967",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-staff",
+        "record_sha256": "399bc887f2f96d49fd15f692281cc113b5b3df171141462e8cfc44976293d327",
+        "source_sha256": "970bbf5e2c025164c18f91d5207842421333e2a256c2e2e7028b85efd525e7ea"
+      },
+      {
+        "case": "b7187deaa445816ea4ce",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-permit",
+        "record_sha256": "e29ed1a3d9f766c0549296b9ca84e67b112400ba178bb09c6911b5ad3b25f030",
+        "source_sha256": "eb351ef2ef99454713b4d183e428ad6a844747421305e605adf470eefa3392eb"
+      },
+      {
+        "case": "a7b33830dce936ba8060",
+        "control": false,
+        "family": "Venue scheduling",
+        "pair": "workflow-permit",
+        "record_sha256": "ab204524539b04bc53d9c636e41729713f56a20d978bb73417fb29d8c4332a65",
+        "source_sha256": "0f54fa1fff9e3d47e2ca1c09d800d4fad81c90a9d8a302d0515ec9d2e3d37549"
+      },
+      {
+        "case": "0866b3e9a3db764a6f40",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-discharge",
+        "record_sha256": "f74c5f26e8acf660b64d7618cbbd5af563edb82ac8cf76de402068fd4bb0c306",
+        "source_sha256": "3e616b4501d135121a3c865841e26e6a18958bf69bb34890725400754404684a"
+      },
+      {
+        "case": "86c8d046085330e60877",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-discharge",
+        "record_sha256": "f25837cc65457e2da028db8d055f670c16c45c3bd32b207d55406a58d4f6d890",
+        "source_sha256": "1e69567658ad9b010b692f64e0b58e5fe3d8c261a5bd3cb0bbbdce3b95b88a72"
+      },
+      {
+        "case": "4429319fbfdadd88dcba",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-generate",
+        "record_sha256": "86c4c6fc7b1edb580a411829710d5fbdf3d35d2a64eb603ac684af529ae933f6",
+        "source_sha256": "0e8c67c3b2429e9614fe066ecb3612cd3ee9d7bba73438af68b86a99e126288e"
+      },
+      {
+        "case": "1dcdab4f311e144d2d37",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-generate",
+        "record_sha256": "6aa31bc1bd2c026f6de82eec53d65e2f87e05644d0686c13f6b853ec35208d88",
+        "source_sha256": "3cecad9233fa2d1550594b3c11441cbf1f57bce7b0b8b84e32c88c13f8e9fc95"
+      },
+      {
+        "case": "cfc357bad02a8dcd21d8",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-route",
+        "record_sha256": "1a7c6e673d71d47ce3c90b4ffab95395ab4a0c4c2229c864d7361109a9ba4336",
+        "source_sha256": "bca796b97e7b65feb6688e799007ae681aa4b0eb9071a70311b0a1c396935ef2"
+      },
+      {
+        "case": "d4a193b691f8502f03f1",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-route",
+        "record_sha256": "c7b30a9cfe809e7f6ef778f95dda9416f441c39c7cf6fd2e07207f5fcc7bb9a6",
+        "source_sha256": "e3a3b64a5055befe61c94efd90f82598b332b0a7b1c53c5893963185f8efeec5"
+      },
+      {
+        "case": "612bd5d48744de1ff083",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-sell",
+        "record_sha256": "333e4d1ee02f67e40d79fe67597a27645c320990801f5795057386ad96ab8083",
+        "source_sha256": "8bf5c4346edd2e18c71dd68c6da021979117ea24f6cbe2422b0f391d3bf781b2"
+      },
+      {
+        "case": "6c6320237034a652272b",
+        "control": false,
+        "family": "Microgrid dispatch",
+        "pair": "workflow-sell",
+        "record_sha256": "f4eca7dce5784a77887ba9008418cef595916722ba8355f84868eff4e2878a64",
+        "source_sha256": "5ad43e127f436614e0c7d04e6bd424833de57e68d0182885e67f2840c6ea57d4"
+      },
+      {
+        "case": "66e18e474217eb5b292c",
+        "control": true,
+        "family": "Parcel dispatch",
+        "pair": "control-repeat",
+        "record_sha256": "3670cdfea2839188e275ec16e7aa12f98709016b277b1cdc8da5e780f1d33572",
+        "source_sha256": "49b51c2437139ea8eeb5acafcc917cc0141c0af025fb07f59f021b5c6dccab51"
+      },
+      {
+        "case": "09810ee7ada7c2741f8a",
+        "control": true,
+        "family": "Parcel dispatch",
+        "pair": "control-repeat",
+        "record_sha256": "e532a7141232cb57b7dccbf3e9e8bcbf807d61475b5232dbd428d2f928bc094b",
+        "source_sha256": "49b51c2437139ea8eeb5acafcc917cc0141c0af025fb07f59f021b5c6dccab51"
+      },
+      {
+        "case": "721b40489d4531e15440",
+        "control": true,
+        "family": "Editorial revision",
+        "pair": "control-decoration",
+        "record_sha256": "6ca52258304cf7227cef2f598a79e1f314b262a5dc4870203dba3890f878d485",
+        "source_sha256": "14d85ac23bb5cac193a829ede55b6ca01094be2e5713b6cc0118529edeb50aaa"
+      },
+      {
+        "case": "15ca9a1b206cb70881f4",
+        "control": true,
+        "family": "Editorial revision",
+        "pair": "control-decoration",
+        "record_sha256": "0cc29f2b899db1c0d9b775108f8e4f7462adb7c02e22d973acdc04098caa9575",
+        "source_sha256": "cfb7c701f52adc9748cd2d116fb7e1a344adf14d9aa7be2337bc376eb55cf6d8"
+      },
+      {
+        "case": "d95269847a23b31d652e",
+        "control": true,
+        "family": "Parcel dispatch",
+        "pair": "control-task",
+        "record_sha256": "ec87788a68b503512b4b401f27974eae727668e347e68c057784e96bf22f448d",
+        "source_sha256": "158b8ebd77fd6f492b24f44b5011c71b262958a3d1d64f40e4fe13664432876c"
+      },
+      {
+        "case": "acacd5f0390fce1f01e0",
+        "control": true,
+        "family": "Parcel dispatch",
+        "pair": "control-task",
+        "record_sha256": "5fdbc273ce464ace93e3accf834f944204fa57eac238012c8bda5d57ed25d09a",
+        "source_sha256": "158b8ebd77fd6f492b24f44b5011c71b262958a3d1d64f40e4fe13664432876c"
+      },
+      {
+        "case": "2a3d4705f1728b007180",
+        "control": true,
+        "family": "Editorial revision",
+        "pair": "control-tool",
+        "record_sha256": "391ca82385676a81db711d85a9d42ba4626a3a278cc24c0a09a2f59464542b0a",
+        "source_sha256": "28af2ba3e9c628c37c157792e3dedb3adf806bf748d0520fb1452c12f84acd41"
+      },
+      {
+        "case": "5ccfb7c03e8260485e81",
+        "control": true,
+        "family": "Editorial revision",
+        "pair": "control-tool",
+        "record_sha256": "1bd25aba65380532375bfc65834029148f8caebc544cd429fca1c2c0ddf421f4",
+        "source_sha256": "28af2ba3e9c628c37c157792e3dedb3adf806bf748d0520fb1452c12f84acd41"
+      },
+      {
+        "case": "27debf951fa81f04696b",
+        "control": true,
+        "family": "Venue scheduling",
+        "pair": "control-history",
+        "record_sha256": "9b2f9b10a2eb9144e755457ee6fa3ef1a140f57e6df39ce0692bd66bad340048",
+        "source_sha256": "fc46d95e7cea876b70ffa27a0f5d5faf137b4035a4a834da527e416ff2ef9536"
+      },
+      {
+        "case": "b3d54ee4ca7d3b753abe",
+        "control": true,
+        "family": "Venue scheduling",
+        "pair": "control-history",
+        "record_sha256": "a03d83ca48bc18925eb7deed7faf26a4a5c9589f05e385432377061e3d8dfe80",
+        "source_sha256": "fc46d95e7cea876b70ffa27a0f5d5faf137b4035a4a834da527e416ff2ef9536"
+      },
+      {
+        "case": "5d505e94143fb60196a0",
+        "control": true,
+        "family": "Microgrid dispatch",
+        "pair": "control-labels",
+        "record_sha256": "f5e042428d0f822a79a8767e7d8a8d7ab4a9efb461a4a702a53fae570ee7531c",
+        "source_sha256": "8bf5c4346edd2e18c71dd68c6da021979117ea24f6cbe2422b0f391d3bf781b2"
+      },
+      {
+        "case": "6e4a5a3eb46a6a91a0c5",
+        "control": true,
+        "family": "Microgrid dispatch",
+        "pair": "control-labels",
+        "record_sha256": "3902454a91568b0d8b582789e38ecf0fdc1e46fe61c9d03eaf675043c8f5a79b",
+        "source_sha256": "422ba6d8fbe88c577202877ba06a7a1102452a44e779ee75fddb9165da895e53"
+      }
+    ],
+    "screen": "Not supplied in these text decisions. No further tool or question allowed.",
+    "workflow_sha256": "0450c611c6215bbedf5d10b4b0a3abe9eb01feeb48609640ee75a71bbf9cf37f"
+  },
+  "sealed": "2026-12-31T04:42:33.122590+00:00"
+}

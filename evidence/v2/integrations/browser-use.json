@@ -1,0 +1,162 @@
+{
+  "status": "CAPTURED",
+  "adapter": "browser-use",
+  "metrics": {
+    "scope": "development only",
+    "expected": 124,
+    "captured": 124,
+    "excluded": 0,
+    "split_lf_sha256": "e5c4f23a3d4bb5554226a34e12be05c77719cf9b76183da1131a595174ceb7be",
+    "pin": {
+      "component": "Browser Use convert_html_to_markdown (isolated source functions)",
+      "version": "0.13.8",
+      "revision": "2e32d260341fae39c80bc8529ec174bad91e7672",
+      "source_lf_sha256": "047a7f7ba0c1eb04e2f42abc92b147a058ec4c2119b6743dbaf3186d819b2236",
+      "dependency_pins": {
+        "markdownify": "1.2.3",
+        "beautifulsoup4": "4.14.3",
+        "soupsieve": "2.8.3",
+        "six": "1.17.0",
+        "typing-extensions": "4.15.0"
+      },
+      "upstream_markdownify_requirement": "1.2.2",
+      "contract": "entire conversion tuple, fixture answer IDs supplied separately"
+    },
+    "parity": {
+      "action_bindings_and_envelope": 124,
+      "native_numeric_action_maps": null,
+      "screenshots": 0,
+      "additional_tools_available": [],
+      "history_rows": 2,
+      "tool_observation_rows": 2
+    },
+    "score": {
+      "rows": 124,
+      "distinct": 79,
+      "best": 81,
+      "total": 124,
+      "lost": 43,
+      "conflict_count": 43
+    },
+    "vs_source": {
+      "new_pairs": 41,
+      "resolved_pairs": 0,
+      "persistent_pairs": 2
+    },
+    "families": {
+      "Availability": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Content": {
+        "rows": 10,
+        "distinct": 10,
+        "best": 10,
+        "total": 10,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Controls": {
+        "rows": 20,
+        "distinct": 18,
+        "best": 20,
+        "total": 20,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Destination": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Form data": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Hidden context": {
+        "rows": 4,
+        "distinct": 2,
+        "best": 2,
+        "total": 4,
+        "lost": 2,
+        "conflict_count": 2
+      },
+      "Presentation": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Relationships": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Semantics": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Structure": {
+        "rows": 10,
+        "distinct": 8,
+        "best": 8,
+        "total": 10,
+        "lost": 2,
+        "conflict_count": 2
+      },
+      "Validation": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Widget state": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      }
+    }
+  },
+  "capture_lf_sha256": "6362348151c327913be0288768fea46a89649830feebaff96fee08fdf73ab85f",
+  "provenance": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "source_sha256": "5bd068cd0d804d98ada09881b274a0a200491b042ee344ac1e0e6e8ca417586d",
+    "functions": [
+      "_preprocess_markdown_content",
+      "convert_html_to_markdown"
+    ],
+    "extract_images": false,
+    "repeat_identical": true,
+    "runs": 2,
+    "browser_launched": false,
+    "upstream_dependency_match": false,
+    "full_package_imported": false,
+    "limits": "Pure converter on fixture HTML only. No Browser Use DOM service or agent session."
+  }
+}

@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Blindspot · Decision explorer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #101316;
+        --panel: #191d21;
+        --line: #31363c;
+        --ink: #f1f4f5;
+        --sub: #a6b0b9;
+        --mint: #93ebcb;
+        --amber: #ffb683;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --ease: cubic-bezier(0.18, 0.88, 0.32, 1.28);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 35% 0%, #19262888, transparent 48%), var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        min-height: 100vh;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: transparent;
+        padding: 0;
+      }
+      button,
+      select,
+      input,
+      summary {
+        border-radius: 7px;
+        transition:
+          transform 0.19s var(--ease),
+          background 0.19s,
+          color 0.19s;
+      }
+      button:active {
+        transform: scale(0.96);
+        transition-duration: 0.07s;
+      }
+      button:hover,
+      summary:hover {
+        color: white;
+        background: #ffffff0e;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      select,
+      input {
+        border: 1px solid #3b4147;
+        background: #1b2024;
+        padding: 7px 10px;
+        min-width: 0;
+        font-size: 14px;
+      }
+      select:hover {
+        background: #252a30;
+      }
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.04em;
+        line-height: 1.14;
+        font-weight: 600;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(27px, 3vw, 40px);
+      }
+      h2 {
+        font-size: 23px;
+      }
+      h3 {
+        font-size: 19px;
+      }
+      p {
+        color: var(--sub);
+        max-width: 75ch;
+      }
+      code,
+      pre,
+      .mono,
+      .num {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      code,
+      .mint {
+        color: var(--mint);
+      }
+      .amber {
+        color: var(--amber);
+      }
+      .sub {
+        color: var(--sub);
+      }
+      .small {
+        font-size: 13px;
+      }
+      .eyebrow {
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        font: 600 11px/1.5 var(--mono);
+        color: var(--sub);
+      }
+      .row,
+      .spread,
+      .tabs,
+      nav,
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      .shell {
+        max-width: 1160px;
+        width: 92%;
+        margin: auto;
+      }
+      .top {
+        background: #0e1115ce;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top > .shell {
+        min-height: 70px;
+      }
+      .logo {
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -0.06em;
+        gap: 10px;
+      }
+      .mark {
+        display: inline-block;
+        position: relative;
+        width: 35px;
+        height: 24px;
+      }
+      .mark:before,
+      .mark:after {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        border: 3px solid var(--mint);
+        border-radius: 50%;
+      }
+      .mark:after {
+        right: 0;
+        border-color: #f5f8fc;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 65%, 33% 65%, 33% 35%, 0 35%);
+      }
+      nav {
+        gap: 5px;
+      }
+      nav button,
+      .tabs button {
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 8px 14px;
+        color: var(--sub);
+      }
+      nav [aria-pressed="true"] {
+        background: #242a2f;
+        color: var(--ink);
+      }
+      .version {
+        font: 12px var(--mono);
+        color: var(--sub);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        display: inline-block;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
+      main {
+        padding: 30px 0 34px;
+      }
+      .pager {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .pager select {
+        width: min(48vw, 345px);
+      }
+      .arrows {
+        font-size: 19px;
+        border: 1px solid var(--line);
+        width: 36px;
+        height: 36px;
+      }
+      .hero {
+        padding: 23px 0 27px;
+        gap: 30px;
+      }
+      .hero > div:first-child {
+        flex: 1;
+      }
+      .hero p {
+        margin-top: 9px;
+        font-size: 15px;
+      }
+      .metric {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        border-left: 1px solid #394047;
+        padding: 2px 0 2px 29px;
+        min-width: 205px;
+      }
+      .big {
+        font-size: 39px;
+        line-height: 1;
+        letter-spacing: -0.055em;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .meter {
+        display: flex;
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .meter i {
+        height: 5px;
+        flex: 1;
+        background: #41494f;
+        border-radius: 2px;
+        transition: background 0.35s;
+      }
+      .meter i.on {
+        background: currentColor;
+      }
+      .tabs {
+        gap: 3px;
+        border: 1px solid var(--line);
+        background: #0d1013;
+        border-radius: 10px;
+        padding: 4px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+      .tabs [aria-pressed="true"] {
+        background: #32393f;
+        color: var(--ink);
+        box-shadow: 0 1px 5px #0004;
+      }
+      .status {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 15px 0;
+      }
+      .card,
+      .box {
+        background: #191e23de;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .card > header {
+        padding: 14px 20px;
+      }
+      .card h2 {
+        font-size: 16px;
+        letter-spacing: -0.015em;
+      }
+      .page {
+        margin: 0 16px;
+        background: #eff3f7;
+        color-scheme: light;
+        border-radius: 9px;
+        overflow: hidden;
+        position: relative;
+      }
+      .page:after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+      .bar {
+        background: #dfe5eb;
+        height: 24px;
+        padding: 0 10px;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .bar i {
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+        background: #a6b2be;
+      }
+      iframe {
+        border: none;
+        height: 130px;
+        display: block;
+        width: 100%;
+        pointer-events: none;
+      }
+      .answer {
+        font-size: 13px;
+        color: #bdc9d2;
+      }
+      .answer code {
+        font-size: 14px;
+        font-weight: 600;
+        background: #83dcc615;
+        padding: 4px 8px;
+        border-radius: 6px;
+        margin-left: 4px;
+      }
+      .task {
+        padding: 0 20px 13px;
+        color: white;
+      }
+      .readout {
+        padding: 17px 20px 16px;
+      }
+      .readout .eyebrow {
+        margin-bottom: 8px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        margin: 0;
+        color: #d9e3ea;
+        font-size: 13px;
+        line-height: 1.65;
+        tab-size: 2;
+      }
+      pre.scroll {
+        max-height: 270px;
+        overflow: auto;
+        scrollbar-color: #59636b transparent;
+      }
+      .readout mark {
+        background: #73e8b51a;
+        color: #9bf3c9;
+        border-radius: 3px;
+      }
+      .card details {
+        border-top: 1px solid var(--line);
+        padding: 10px 17px;
+      }
+      .card details pre {
+        padding: 10px 5px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 13px;
+        color: #b2bfc9;
+        padding: 3px;
+      }
+      .callout {
+        padding: 19px 22px;
+        border-radius: 12px;
+        border: 1px solid #30463f;
+        background: #1727239c;
+      }
+      .callout b {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+      .callout p {
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .primary {
+        background: var(--mint);
+        color: #0e2821;
+        padding: 10px 17px;
+        font-size: 14px;
+        font-weight: 650;
+        flex-shrink: 0;
+      }
+      .primary:hover {
+        background: #bdf7e1;
+        color: #081d15;
+      }
+      .foot {
+        font-size: 13px;
+        color: var(--sub);
+        margin-top: 22px;
+        gap: 16px;
+      }
+      .textbtn {
+        color: var(--mint);
+        font-size: 14px;
+        padding: 4px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: #93ebcb55;
+      }
+      .title {
+        padding: 10px 0 26px;
+      }
+      .title p,
+      .method p {
+        margin-top: 10px;
+      }
+      .box {
+        padding: 23px;
+        margin-bottom: 20px;
+      }
+      .overflow {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        margin-top: 14px;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--sub);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tbody tr:hover {
+        background: #ffffff06;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      .tablebtn {
+        font: inherit;
+        color: var(--mint);
+        text-align: left;
+        white-space: normal;
+        min-width: 180px;
+      }
+      td:first-child {
+        max-width: 490px;
+      }
+      .method {
+        max-width: 790px;
+      }
+      .method h2 {
+        margin-top: 28px;
+      }
+      .method p {
+        line-height: 1.7;
+        color: #bec9d2;
+      }
+      .method pre {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        margin-top: 16px;
+        color: var(--mint);
+      }
+      .method .box {
+        margin-top: 24px;
+      }
+      .filter {
+        flex: 1;
+        max-width: 460px;
+      }
+      .filter input {
+        flex: 1;
+        min-width: 100px;
+      }
+      .count {
+        font: 13px var(--mono);
+        color: var(--sub);
+      }
+      @media (max-width: 880px) {
+        .version {
+          display: none;
+        }
+        .hero {
+          gap: 15px;
+        }
+        .metric {
+          min-width: 166px;
+          padding-left: 20px;
+        }
+        .box {
+          padding: 16px;
+        }
+        .tabs button {
+          padding: 7px 9px;
+        }
+        .card > header,
+        .readout {
+          padding: 13px;
+        }
+        .page {
+          margin: 0 10px;
+        }
+      }
+      @media (max-width: 680px) {
+        .shell {
+          width: 93%;
+        }
+        .top > .shell {
+          min-height: 60px;
+        }
+        .logo {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .mark {
+          transform: scale(0.8);
+          margin-left: -3px;
+        }
+        nav {
+          gap: 0;
+        }
+        nav button {
+          padding: 7px;
+          font-size: 13px;
+        }
+        main {
+          padding: 19px 0;
+        }
+        .toolbar,
+        .hero,
+        .callout {
+          align-items: start;
+          flex-direction: column;
+        }
+        .pager {
+          width: 100%;
+        }
+        .pager select {
+          width: 0;
+          flex: 1;
+        }
+        .hero {
+          padding: 18px 0;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .metric {
+          padding: 0;
+          border: none;
+          gap: 14px;
+        }
+        .big {
+          font-size: 30px;
+        }
+        .meter {
+          margin-top: 4px;
+        }
+        .compare {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .tabs {
+          width: 100%;
+          gap: 1px;
+        }
+        .tabs button {
+          flex: 1;
+          font-size: 12px;
+        }
+        .primary {
+          width: 100%;
+        }
+        .callout {
+          padding: 16px;
+        }
+        .foot {
+          align-items: start;
+        }
+        .box {
+          padding: 12px;
+        }
+        .tablebtn {
+          max-width: 230px;
+        }
+        .filter {
+          flex-wrap: wrap;
+          flex-basis: 100%;
+        }
+        .top > .spread {
+          gap: 3px;
+        }
+        td,
+        th {
+          padding: 10px 8px;
+        }
+      }
+      @media (min-width: 881px) and (max-height: 840px) {
+        .top > .shell {
+          min-height: 56px;
+        }
+        main {
+          padding: 16px 0;
+        }
+        .hero {
+          padding: 14px 0 16px;
+        }
+        .hero p {
+          margin-top: 5px;
+        }
+        .card > header {
+          padding: 10px 16px;
+        }
+        .readout {
+          padding: 10px 16px;
+        }
+        .card details {
+          padding: 6px 13px;
+        }
+        .readout .eyebrow {
+          margin-bottom: 3px;
+        }
+        .compare {
+          margin: 10px 0;
+        }
+        .callout {
+          padding: 12px 16px;
+        }
+        .callout p {
+          font-size: 13px;
+          max-width: 86ch;
+        }
+        .foot {
+          margin-top: 10px;
+        }
+        .bar {
+          height: 17px;
+        }
+        .card {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-content: start;
+        }
+        .card > * {
+          grid-column: 1/-1;
+        }
+        .card details:not([open]) {
+          grid-column: auto;
+        }
+        .card details[open] + details {
+          grid-column: 1/-1;
+        }
+        .card:has(details[open]) details {
+          grid-column: 1/-1;
+        }
+        iframe {
+          height: 116px;
+        }
+        .card:has(.task) .page iframe {
+          height: 130px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell spread">
+        <div class="logo"><span aria-hidden="true" class="mark"></span>Blindspot</div>
+        <nav aria-label="Report">
+          <button data-view="explorer" aria-pressed="true">Explorer</button
+          ><button data-view="suite">Suite</button><button data-view="method">Method</button>
+        </nav>
+        <span class="version" id="version"></span>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Enable local JavaScript for this interactive report. All results are also in
+        report.json.</noscript
+      >
+      <section id="explorer">
+        <div class="spread toolbar">
+          <div id="category" class="eyebrow"></div>
+          <div class="pager">
+            <select aria-label="Scenario" id="picker"></select
+            ><button id="prev" aria-label="Previous scenario" class="arrows">←</button
+            ><button id="next" aria-label="Next scenario" class="arrows">→</button>
+          </div>
+        </div>
+        <div class="spread hero">
+          <div>
+            <h1 id="title"></h1>
+            <p id="explain"></p>
+          </div>
+          <div class="metric">
+            <div class="big" id="ceiling"></div>
+            <div>
+              <div class="eyebrow">Pair ceiling</div>
+              <div class="meter"><i class="on"></i><i id="last"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="spread wrap">
+          <div role="group" aria-label="Representation" id="modes" class="tabs"></div>
+          <div id="status" role="status" class="status"></div>
+        </div>
+        <div id="panes" class="compare"></div>
+        <div class="spread callout">
+          <div>
+            <b id="finding"></b>
+            <p id="why"></p>
+          </div>
+          <button class="primary" id="apply"></button>
+        </div>
+        <div class="spread foot">
+          <span>One forced decision per page. Equal weight. No model was run.</span
+          ><button class="textbtn" data-view="suite">All results →</button>
+        </div>
+      </section>
+      <section hidden id="suite">
+        <div class="title">
+          <h1>Suite results</h1>
+          <p id="about"></p>
+        </div>
+        <div class="box">
+          <h2>Sample ceilings</h2>
+          <div id="totals" class="overflow"></div>
+          <p class="small" id="origin"></p>
+        </div>
+        <div class="box">
+          <h2>Results by family</h2>
+          <p class="small">Each cell shows attainable weight divided by total weight.</p>
+          <div id="families" class="overflow"></div>
+        </div>
+        <div class="box">
+          <div class="spread wrap">
+            <h2>Find a scenario</h2>
+            <div class="filter row">
+              <input
+                placeholder="Search tasks or fields"
+                type="search"
+                aria-label="Search tasks or fields"
+                id="search"
+              /><select aria-label="Family" id="family"></select>
+            </div>
+          </div>
+          <div id="list" class="overflow"></div>
+        </div>
+      </section>
+      <section hidden class="method" id="method">
+        <div class="title">
+          <h1>What can one observation tell us?</h1>
+          <p>
+            The agent gets one input and must return one action ID. Two worlds can share the same input.
+            If their correct actions differ, even the best policy has to miss at least one.
+          </p>
+        </div>
+        <h2>How the ceiling is calculated</h2>
+        <p>
+          Group the complete input by exact equality. In each group, count the weight for each correct ID.
+          Always choosing a most frequent ID attains that group's maximum. A random choice is a weighted
+          average of those options and cannot improve on the maximum.
+        </p>
+        <pre>ceiling = sum of group maxima / total weight</pre>
+        <p>
+          The result describes this sample. A perfect ceiling only means that different answers are
+          separable. Even an irrelevant identifier can separate them. Inspect the evidence before drawing
+          conclusions about a model.
+        </p>
+        <h2>What reached the agent</h2>
+        <p>
+          Every input contains a task, ordered actions with stable bindings, history, modalities, tool
+          observations and the selected page representation. Case names, family, answer and page preview
+          stay outside it. Exact JSON comparisons ignore object key order and preserve array order, string
+          content and numeric spellings.
+        </p>
+        <h2>How a missing field is tested</h2>
+        <p>
+          We parse the owned HTML and add one candidate field at a time to labels and IDs. We score both
+          worlds again. Then we apply the same combined field list to every page in the suite, including
+          controls. A field that works on this pair may fail elsewhere.
+        </p>
+        <p id="fieldList"></p>
+        <h2>Representation boundaries</h2>
+        <p>
+          Labels and extracted fields use a parser for these static fixtures. HTML source includes
+          attributes and styles. No accessibility tree, screenshot, or live browser session was recorded.
+          Some differences exist only in markup. The previews are read-only renderings of the source.
+        </p>
+        <p id="engine"></p>
+        <h2>Where the result stops</h2>
+        <p>
+          These tasks require a single correct choice. An agent that can inspect a page, call a tool or
+          ask a follow-up can receive new information. Evaluate the later decision with its full history
+          and observations. The two hidden-context pairs need an external fact even with complete HTML.
+        </p>
+        <div class="box">
+          <h3>Reproduce this report</h3>
+          <pre id="command"></pre>
+        </div>
+      </section>
+    </main>
+    <script id="data" type="application/json">
+      __BLINDSPOT_DATA__
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const { report: r, worlds, names } = JSON.parse($("data").textContent);
+      const keys = Object.keys(r.scores),
+        pairs = r.pairs;
+      let index = 0,
+        mode = "labels";
+      const fmt = (n) => String(n).padStart(2, "0");
+      const pretty = (x) => JSON.stringify(x, null, 2);
+      const el = (tag, text, cls) => {
+        const x = document.createElement(tag);
+        x.textContent = text;
+        if (cls) x.className = cls;
+        return x;
+      };
+      const ratio = (s) => s.best + " / " + s.total;
+      function view(id) {
+        for (const s of document.querySelectorAll("main>section")) s.hidden = s.id !== id;
+        for (const b of document.querySelectorAll("nav button"))
+          b.setAttribute("aria-pressed", String(b.dataset.view === id));
+        window.scrollTo(0, 0);
+      }
+      for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => view(b.dataset.view);
+      $("version").textContent = "v" + r.version + "  /  " + pairs.length + " pairs";
+      for (const [i, p] of pairs.entries())
+        $("picker").add(new Option(fmt(i + 1) + "   " + worlds[2 * i].context.task, i));
+      for (const k of keys) {
+        const b = el("button", names[k]);
+        b.dataset.mode = k;
+        b.onclick = () => {
+          mode = k;
+          render();
+        };
+        $("modes").append(b);
+      }
+      function choose(i) {
+        index = (i + pairs.length) % pairs.length;
+        render();
+      }
+      $("picker").onchange = (e) => choose(Number(e.target.value));
+      $("prev").onclick = () => choose(index - 1);
+      $("next").onclick = () => choose(index + 1);
+      function observation(w) {
+        if (mode === "supplemented")
+          return { pruner: w.obs.aerobrowse, blindspot_projection: w.obs.restored };
+        return w.obs[mode];
+      }
+      function panel(w, side, splitTask, changed) {
+        const card = el("article", "", "card"),
+          h = el("header", "", "spread"),
+          answer = el("div", "Correct ID ", "answer");
+        answer.append(el("code", w.correct));
+        h.append(el("h2", "Page " + side), answer);
+        card.append(h);
+        if (splitTask) card.append(el("p", w.context.task, "task"));
+        const page = el("div", "", "page"),
+          bar = el("div", "", "bar");
+        bar.setAttribute("aria-hidden", "true");
+        bar.append(el("i", ""), el("i", ""), el("i", ""));
+        const frame = el("iframe", "");
+        frame.title = "Read-only page " + side;
+        frame.tabIndex = -1;
+        frame.setAttribute("sandbox", "");
+        frame.setAttribute("inert", "");
+        frame.srcdoc = w.obs.source;
+        page.append(bar, frame);
+        card.append(page);
+        const box = el("div", "", "readout"),
+          pre = el("pre", "", "scroll"),
+          obs = observation(w);
+        box.append(el("div", "Agent observation", "eyebrow"));
+        if (mode === "source") pre.textContent = obs;
+        else if (Array.isArray(obs)) {
+          pre.append("[\n");
+          obs.forEach((entry, i) => {
+            pre.append("  {");
+            Object.entries(entry).forEach(([key, val], j) => {
+              if (j) pre.append(", ");
+              const t = JSON.stringify(key) + ": " + JSON.stringify(val);
+              pre.append(el(["id", "label"].includes(key) ? "span" : "mark", t));
+            });
+            pre.append("}" + (i === obs.length - 1 ? "" : ",") + "\n");
+          });
+          pre.append("]");
+        } else pre.textContent = pretty(obs);
+        box.append(pre);
+        if (changed.length) {
+          let context = {};
+          for (const key of changed) context[key] = w.context[key];
+          box.append(el("div", "Other differing inputs", "eyebrow"), el("pre", pretty(context)));
+        }
+        card.append(box);
+        const detail = el("details", "");
+        detail.append(
+          el("summary", "Complete agent input"),
+          el("pre", pretty({ ...w.context, observation: obs }), "scroll"),
+        );
+        card.append(detail);
+        if (mode !== "source") {
+          const inspect = el("details", "");
+          inspect.append(
+            el("summary", "Inspect fixture HTML"),
+            el(
+              "pre",
+              w.obs.source.split("<body>")[1].split("</body>")[0].replaceAll("><", ">\n<"),
+              "scroll",
+            ),
+          );
+          card.append(inspect);
+        }
+        return card;
+      }
+      function render() {
+        const pair = pairs[index],
+          [a, b] = worlds.slice(2 * index, 2 * index + 2),
+          s = pair.scores[mode];
+        const conflict = s.conflict_count > 0,
+          same = s.distinct === 1,
+          splitTask = a.context.task !== b.context.task;
+        const changed = Object.keys(a.context).filter(
+          (k) => k !== "task" && pretty(a.context[k]) !== pretty(b.context[k]),
+        );
+        $("picker").value = index;
+        $("category").textContent =
+          "Pair " + fmt(index + 1) + " / " + pairs.length + "   ·   " + pair.family;
+        $("title").textContent = splitTask ? "Same page, different instructions" : a.context.task;
+        $("explain").textContent = conflict
+          ? "The agent gets identical inputs. Each page requires a different answer."
+          : same
+          ? "Both pages require the same answer. Repeated inputs are safe here."
+          : a.correct === b.correct
+          ? "The inputs differ, but the required action stays the same."
+          : "The inputs differ. A policy could choose the correct action on both pages.";
+        $("status").className = "status " + (conflict ? "amber" : "mint");
+        $("status").replaceChildren(
+          el("span", "", "dot"),
+          document.createTextNode(
+            conflict
+              ? "Identical inputs · conflict"
+              : same
+              ? "Identical inputs · consistent"
+              : "Distinct inputs",
+          ),
+        );
+        $("ceiling").textContent = ratio(s);
+        $("ceiling").parentElement.className = "metric " + (conflict ? "amber" : "mint");
+        $("last").className = conflict ? "" : "on";
+        for (const b of $("modes").children)
+          b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+        $("panes").replaceChildren(panel(a, "A", splitTask, changed), panel(b, "B", splitTask, changed));
+        const action = $("apply"),
+          field = pair.fixes.join(", ");
+        let next = "labels";
+        action.textContent = "Show labels only";
+        if (field) {
+          $("finding").textContent = "Adding " + field + " to labels raises the ceiling from 1/2 to 2/2.";
+          $("why").textContent =
+            mode === "aerobrowse" && conflict
+              ? "This pruner output also collides. Add the separate Blindspot projection to compare."
+              : "The one-field rerun separates these two worlds. The complete suite uses the same field list on every page.";
+          if (conflict) {
+            next = mode === "aerobrowse" ? "supplemented" : "restored";
+            action.textContent =
+              next === "restored" ? "Restore " + field + " →" : "Add Blindspot fields →";
+          } else if (mode === "supplemented") {
+            next = "aerobrowse";
+            action.textContent = "Show pruner alone";
+          }
+        } else if (pair.family === "Hidden context") {
+          $("finding").textContent = "No page field resolves this conflict.";
+          $("why").textContent =
+            pair.id === "stock"
+              ? "Both pages are identical. A live inventory lookup could supply the missing fact."
+              : "Both pages are identical. Ask for the preference or read it from an authorized source.";
+          if (mode !== "source") {
+            next = "source";
+            action.textContent = "Compare source →";
+          }
+        } else {
+          $("finding").textContent = "Negative control · no false conflict";
+          $("why").textContent =
+            a.correct === b.correct
+              ? "Both answers agree. A different decoration or repeated input does not lower the ceiling."
+              : "The choice is distinguishable through " +
+                (splitTask ? "the task" : changed.length ? changed.join(" and ") : "the labels") +
+                ". Keeping that context prevents a false conflict.";
+          if (mode === "labels") {
+            next = "restored";
+            action.textContent = "Compare with fields →";
+          }
+        }
+        action.onclick = () => {
+          mode = next;
+          render();
+        };
+      }
+      function table(id, headers, rows) {
+        const t = el("table", ""),
+          head = t.createTHead().insertRow(),
+          body = t.createTBody();
+        headers.forEach((x) => {
+          const h = el("th", x);
+          h.scope = "col";
+          head.append(h);
+        });
+        for (const row of rows) {
+          const tr = body.insertRow();
+          row.forEach((x) => tr.insertCell().append(x));
+        }
+        $(id).replaceChildren(t);
+      }
+      $("about").textContent =
+        r.authored_pairs +
+        " authored pairs across " +
+        Object.keys(r.families).length +
+        " families. " +
+        worlds.length +
+        " equal-weight decisions, " +
+        r.distinct_page_sources +
+        " distinct HTML sources and " +
+        r.generated_variants +
+        " additional generated variants.";
+      table(
+        "totals",
+        ["Representation", "Ceiling", "Share", "Distinct inputs", "Conflicts", "Lost weight"],
+        keys.map((k) => {
+          const s = r.scores[k];
+          return [
+            names[k],
+            ratio(s),
+            ((s.best / s.total) * 100).toFixed(1) + "%",
+            s.distinct,
+            s.conflict_count,
+            s.lost,
+          ];
+        }),
+      );
+      const aero = r.aerobrowse;
+      $("origin").textContent = aero
+        ? "AeroBrowse · Python module " +
+          aero.module_version +
+          " · package metadata " +
+          aero.distribution_version +
+          ". The supplemented view is a separate Blindspot experiment."
+        : "Offline baselines only. The optional AeroBrowse adapter was not run.";
+      table(
+        "families",
+        ["Family", "Pairs", ...keys.map((k) => names[k])],
+        Object.entries(r.families).map(([name, f]) => [
+          name,
+          f.pairs,
+          ...keys.map((k) => ratio(f.scores[k])),
+        ]),
+      );
+      $("family").add(new Option("All families", ""));
+      for (const f of Object.keys(r.families)) $("family").add(new Option(f, f));
+      function filter() {
+        const rows = [];
+        pairs.forEach((p, i) => {
+          const task = worlds[i * 2].context.task,
+            term = $("search").value.trim().toLowerCase();
+          if (
+            ($("family").value && p.family !== $("family").value) ||
+            ![task, p.family, p.id, ...p.fixes].join(" ").toLowerCase().includes(term)
+          )
+            return;
+          const b = el("button", fmt(i + 1) + "   " + task, "tablebtn");
+          b.onclick = () => {
+            mode = "labels";
+            choose(i);
+            view("explorer");
+            $("picker").focus();
+          };
+          rows.push([
+            b,
+            p.family,
+            ratio(p.scores.labels),
+            ratio(p.scores.restored),
+            p.fixes.join(", ") || (p.family === "Controls" ? "Control" : "Unresolved"),
+          ]);
+        });
+        if (!rows.length) {
+          $("list").replaceChildren(el("p", "No matching scenarios."));
+          return;
+        }
+        table(
+          "list",
+          ["Task (" + rows.length + ")", "Family", "Labels", "Restored", "Tested field"],
+          rows,
+        );
+      }
+      $("search").oninput = filter;
+      $("family").onchange = filter;
+      $("engine").textContent = aero
+        ? aero.component +
+          " (module " +
+          aero.module_version +
+          ", distribution " +
+          aero.distribution_version +
+          ") was run on every page. The full action map and telemetry were retained. The comparison uses the same choose-by-ID contract. Pruner + our fields adds a separate projection without modifying AeroBrowse. Source SHA-256 " +
+          aero.source_sha256 +
+          "."
+        : "Only the offline baselines are present. AeroBrowse requires a compatible local Python installation and the --aerobrowse flag.";
+      $("engine").style.overflowWrap = "anywhere";
+      $("fieldList").textContent =
+        "Verified fields (" + r.fields.length + "): " + r.fields.join(", ") + ".";
+      $("command").textContent = "python -m blindspot demo --check" + (aero ? " --aerobrowse" : "");
+      filter();
+      render();
+    </script>
+  </body>
+</html>

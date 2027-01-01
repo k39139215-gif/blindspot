@@ -1,0 +1,85 @@
+{
+  "upstream": "Farama-Foundation/miniwob-plusplus",
+  "revision": "9817e4c9618092f2db8962e13690ed718d3f4db8",
+  "capture_sha256": "59de3c3e56b1e238520d41294de8c125c1fc11322b63d2d7edadd6a0a63a8de0",
+  "scope": "exploratory click-color slice, analytical ceilings",
+  "seeds": 32,
+  "excluded": 0,
+  "branches": 128,
+  "positive": 32,
+  "negative": 96,
+  "comparison": {
+    "schema": 1,
+    "before": {
+      "rows": 32,
+      "distinct": 13,
+      "best": 22,
+      "total": 32,
+      "lost": 10,
+      "conflict_count": 7
+    },
+    "after": {
+      "rows": 32,
+      "distinct": 30,
+      "best": 32,
+      "total": 32,
+      "lost": 0,
+      "conflict_count": 0
+    },
+    "resolved_pairs": 24,
+    "persistent_pairs": 0,
+    "new_pairs": 0,
+    "resolved_examples": [
+      {
+        "cases": [
+          "color-1",
+          "color-4"
+        ],
+        "changed_pairs_in_group": 7
+      },
+      {
+        "cases": [
+          "color-5",
+          "color-14"
+        ],
+        "changed_pairs_in_group": 2
+      },
+      {
+        "cases": [
+          "color-6",
+          "color-18"
+        ],
+        "changed_pairs_in_group": 3
+      },
+      {
+        "cases": [
+          "color-8",
+          "color-10"
+        ],
+        "changed_pairs_in_group": 7
+      },
+      {
+        "cases": [
+          "color-13",
+          "color-25"
+        ],
+        "changed_pairs_in_group": 2
+      },
+      {
+        "cases": [
+          "color-16",
+          "color-17"
+        ],
+        "changed_pairs_in_group": 2
+      },
+      {
+        "cases": [
+          "color-19",
+          "color-21"
+        ],
+        "changed_pairs_in_group": 1
+      }
+    ],
+    "new_examples": []
+  }
+}

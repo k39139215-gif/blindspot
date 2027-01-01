@@ -1,0 +1,109 @@
+{
+  "archive": {
+    "extracted_and_rehashed": 44,
+    "identical_development_jsonl": [
+      "evidence/run/aerobrowse.jsonl",
+      "evidence/run/labels.jsonl",
+      "evidence/run/restored.jsonl",
+      "evidence/run/source.jsonl",
+      "evidence/run/supplemented.jsonl"
+    ],
+    "status": "PASS",
+    "verified_artifacts": {
+      "SHA256SUMS.txt": "226f6c9588117a5e4906e951cee0039eba346df5911356245c1dda46313cd3c0",
+      "blindspot-0.1.0.zip": "a8da9effaf705e050641a674ca4f890ef23bca82fb4aed2312c27ba0625ce450",
+      "blindspot_agent_evals-0.1.0-py3-none-any.whl": "87452a3a9deed5f0246a1e57ad27cf6070951fe934fd445b8f98fcc9e35bcdf6"
+    },
+    "verified_source_files": 44
+  },
+  "baseline_manifest_sha256": "1d11748a8886605d317b990da571ec983167feba2913d26730988283a63621c8",
+  "working_tree": {
+    "changed": {
+      "MANIFEST.in": {
+        "archive": "6faed34a366fc34ece1faaf89258cab5e797db9d3e91daddffe54edcdd2b1caa",
+        "identical_after_lf_normalization": false,
+        "tree": "f1b77a49ffe5f403d9f799927f3101c96d7aca47fd6fa3662160fcab73d189fb"
+      },
+      "README.md": {
+        "archive": "08e0c47dcf07a8427dbbb839a5269d65b8481e564f6b519d8770c1bb623220de",
+        "identical_after_lf_normalization": false,
+        "tree": "9f5696933caa547becb357f1d0ade029394ee9702f5547a36c3ee28119a7803a"
+      },
+      "blindspot/adapters.py": {
+        "archive": "4fdd301a074773a5854f074b2c2f7c7876fe348c78fda3880ab2f2e499fdbb34",
+        "identical_after_lf_normalization": false,
+        "tree": "f7e426f71ff10ec277ed0758378a785512bfde18f8aba17f56955388d6ca8eb1"
+      },
+      "blindspot/cli.py": {
+        "archive": "68d6ecc4d36c32348b320527543525d77a763ee4e55a5cec98263182b4565c3b",
+        "identical_after_lf_normalization": false,
+        "tree": "9c84be4fe2b1caddd36a97c267628f79f200c4c01683e751ee458a698b6ac300"
+      },
+      "blindspot/render.py": {
+        "archive": "dcb8e912673a24f23999ca3e6950e21b1c409d95357b273adac74de9bbe4c7e9",
+        "identical_after_lf_normalization": false,
+        "tree": "cca6ca6cc4e5f08b41514c77bbb7559dd0d17fadab103974cc48049419e3f739"
+      },
+      "blindspot/report.html": {
+        "archive": "52e42f3ae5cc576c07aad9303b074dfc307cb4260288e2bb5df8f805aed260f4",
+        "identical_after_lf_normalization": false,
+        "tree": "11a60fb87e7f238d038a44db97579bbb10b27d650793fe305a4cb67f9248b3f4"
+      },
+      "blindspot/suite.py": {
+        "archive": "ee846a44d47f21f9540d914b0f56d3b2629ffd9bef11bb89763ef564d0331afb",
+        "identical_after_lf_normalization": false,
+        "tree": "8ea683aa75ce37a3d28e3ecea6792fca5f59aacc66fe6219cf417efddc64a3ef"
+      },
+      "docs/method.md": {
+        "archive": "0de1f8f39370903dfbca7076a58504184c84688524d93e43083665b5079bc2df",
+        "identical_after_lf_normalization": false,
+        "tree": "6e1534006aeaeec3da594508894432ecba47ced6f9c4e54bd0637b9c51917e9e"
+      },
+      "tools/verify_release.py": {
+        "archive": "0aea4cffbf643d5f4227cd9cb467a09cd117fde8c0002a6cb44f22a419b09b50",
+        "identical_after_lf_normalization": false,
+        "tree": "a9d1b200d5ebbbdf8355d02fbed0a87bbaf20a4edd23553eb534c10bbbc4617a"
+      }
+    },
+    "extra": {
+      "blindspot/__pycache__/__init__.cpython-312.pyc": "b71e9a6bedc879a20af31e4e7fe95f858f35d4c8c6ddcb430859ad19cef4ac17",
+      "blindspot/__pycache__/adapters.cpython-312.pyc": "c49f1368657f7f1c6ddcacc0d4bbb388b55da867b2379309eeb76ab70eccf972",
+      "blindspot/__pycache__/catalog.cpython-312.pyc": "c9bbf6abb13a1bc56db39d56acc76e1d0869c0f1466acc626065716bea926031",
+      "blindspot/__pycache__/cli.cpython-312.pyc": "56f671242317ed381357fd7df04605691ed63a0c66b8ee4956a7a9f4362b32a3",
+      "blindspot/__pycache__/compare.cpython-312.pyc": "18fc92062896f411d14ea8de739ecdde6a8d9480109614494901a358e6da1d5e",
+      "blindspot/__pycache__/core.cpython-312.pyc": "3569791e52a016285c6b57622e1ab8a3a18ea4f54b76dc548773b64acb263d45",
+      "blindspot/__pycache__/engines.cpython-312.pyc": "c14885a0a6569489cc7772f33ae79a9f82d4fd308a80427cbc8577ff15169d61",
+      "blindspot/__pycache__/fixtures.cpython-312.pyc": "c210b758c78f611576e0dabd248cd0920152e3ce7ba2eaff48fe71e225d9d963",
+      "blindspot/__pycache__/observers.cpython-312.pyc": "f84e1010255a8e59dc988ef7c9992f3604fc12757aefbe6509a50a10eea10343",
+      "blindspot/__pycache__/render.cpython-312.pyc": "bcadb11fb8399b3229db7048cf7a7dad5cb12edf83eff5fce8c2b8c43f550a63",
+      "blindspot/__pycache__/suite.cpython-312.pyc": "1935c148438c381b583d1fad91fa3198d493fe13f9c371ecf27bc808fe57f7e4",
+      "blindspot/engines.py": "3975841152ab955171842db728a7336572005398762ff796a8cbca2ca7429efe",
+      "blindspot/observers.py": "e2253a641f2b435d15437caeee2aa9de582b1899a27148505314cccf801f4570",
+      "docs/engines.md": "a1921c4266fa21734297e415ed0cd6f65fca8a18e1c9584339b02b968ed882c3",
+      "evidence/engines/SHA256SUMS.txt": "7effce11cfafddff277e01fc285743b657bdc42aa61faf261043c7df9d0abb8a",
+      "evidence/engines/aerobrowse-python.jsonl": "ec2bf92e975e7bb278fdd24f36925f0d5a0b23876564fff5ddf6a8c111be1cd4",
+      "evidence/engines/aerobrowse-rust.jsonl": "6ba00f7a77c43dbde8c3265984b79286d77c1db4adcdc6c694ba19d428cf582b",
+      "evidence/engines/blood-browser.jsonl": "e0a494c656a18126b880bb54dfbdf1225edbad73226bc5f9398fdd70fc5e7ebb",
+      "evidence/engines/index.html": "7e4d1791603003f7d1cf3abb0a5131063d1b30b844216b96ba5e798a07e9282e",
+      "evidence/engines/labels.jsonl": "18e2d27ab12015993dc948f672e88581a679951f753fbd086f07d337a277630d",
+      "evidence/engines/obscura.jsonl": "97cb64725dead512d76568132c94918d7b6f0b0ec2b3370ea2ba26f90cce1c60",
+      "evidence/engines/playwright.jsonl": "27725613300498dd9ac5f7a88de81ebc99eb0afcd7a481b00d2636f8d47cc8aa",
+      "evidence/engines/report.json": "8eefe7d4e4d16adc6ee41a44b13ae7203cc9eb40f28e7b4d92fd9291ad83c6b0",
+      "evidence/engines/restored.jsonl": "e33b2a044e69461dbac02f584cb99a2a83f31588a971fc37b7300a12d97969bf",
+      "evidence/engines/source.jsonl": "e5c4f23a3d4bb5554226a34e12be05c77719cf9b76183da1131a595174ceb7be",
+      "tests/__pycache__/test_cli.cpython-312.pyc": "0412f6e1561d031e2953a8f8d71460c33b5f2b94dcd407b080fb51819d8d1d27",
+      "tests/__pycache__/test_compare.cpython-312.pyc": "7e498bd50673282793ef89fcba7bcaec6ed85ecd120b6a4fa590d890dff7dc39",
+      "tests/__pycache__/test_core.cpython-312.pyc": "54715da63c2ec00a489523be1fb47a37e226fc0d12d0a163bb599a231e72fb8e",
+      "tests/__pycache__/test_engines.cpython-312.pyc": "ee0777f4589501c4a63670e95862f813e16ab2d50f9878acd3f2a9ce1b5af9f1",
+      "tests/__pycache__/test_exactness.cpython-312.pyc": "67125a2367754e36d95f52f456cacc7a276bc821966d48739aafba5ff238f624",
+      "tests/__pycache__/test_fixtures.cpython-312.pyc": "7809ea6643cef6460f099452b1b952a8c69ef87c575d2aa8608f7e3e9b1ef0a0",
+      "tests/__pycache__/test_suite.cpython-312.pyc": "2e7762588ce9627669d26f0ff61c6dd38136fb1302c013029ab7fb8ff37872fd",
+      "tests/__pycache__/test_validation.cpython-312.pyc": "5a0f73024f4512e594f4da609e19ab49ba88025d5dc07283ea52848e51676054",
+      "tests/test_engines.py": "e7aa1db1849285bfe5c68f2c2d3311cdbd48aa4c082659ced68e92eaf576d159",
+      "tools/capture_wsl.sh": "6921b3e521a9589081eedce8db00962fb3d565778487b1e71c9a8035773ee079"
+    },
+    "missing": [],
+    "status": "DRIFT",
+    "unchanged": 35
+  }
+}

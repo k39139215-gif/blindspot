@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "Exploratory MiniWoB++ extension only. Upstream source inspected before selection. No scoring of the locked synthetic split. No upstream aggregate claim.",
+  "source": "Farama-Foundation/miniwob-plusplus",
+  "revision": "9817e4c9618092f2db8962e13690ed718d3f4db8",
+  "sha256": {
+    "click-button.html": "54568526a8cfb37c2fc90fc09e41d4186065f955d4ee68ec58bbe39b005ac5b3",
+    "click-test-2.html": "8f48bfe4d45a5ec736e38651bd501438d3252f639cd0fdd6547eafa141708d47"
+  },
+  "sampling": "For each task take decimal seed strings 0 through 127 inclusive, in order. Repeat complete capture twice. Keep duplicates at unit weight. Never replace an episode.",
+  "decision": "One DOM button click by one-based #area button:nth-of-type(j) in document order. Include exact core.getUtterance(), all button IDs, click bindings, text modality, empty history and tools. No seed, coordinates outside specified view, other elements, answer, screenshot, reward or trace ID in the agent input.",
+  "outcomes": "Reseed and reset before every candidate. Require unchanged state and a terminal raw reward in {-1,+1} from the actual handler. Cross-check all rewards against the requested button text and verify unique IDs. No physical pointer or visibility assumption.",
+  "exclusions": "Record every error. Exclude capture failures and reward/DOM mismatches, then episodes with fewer than two buttons, then those with other than one positive reward. Retain excluded rows and branch rewards. A failed repeat comparison invalidates reproducibility.",
+  "tasks": {
+    "click-button": {
+      "role": "text ablation",
+      "before": "ordered button IDs only",
+      "after": "append exact textContent as label to every button",
+      "oracle": "positive iff button text exactly equals the quoted string in the task, case sensitive"
+    },
+    "click-test-2": {
+      "role": "negative control",
+      "before": "ordered button IDs and exact labels",
+      "after": "append integer inline left and top coordinates in px to each button",
+      "oracle": "positive iff button text is ONE. Expect zero conflicting groups before and after regardless of spatial overlap."
+    }
+  },
+  "analysis": "Per task, report enrolled and excluded seeds, raw outcome counts, distinct complete inputs, contradictory groups, conflicting unordered pairs, resolved/persistent/new pairs and exact empirical one-decision ceilings. Retain null results. No model or parameter fitting."
+}

@@ -1,0 +1,11 @@
+test_cpu_constructor_reused_prompts_and_paired_seeds (test_models.LocalTrialTests.test_cpu_constructor_reused_prompts_and_paired_seeds) ... ok
+test_exact_prompts_have_no_side_channel (test_models.LocalTrialTests.test_exact_prompts_have_no_side_channel) ... ok
+test_failures_count_as_misses_and_do_not_inflate_accuracy (test_models.LocalTrialTests.test_failures_count_as_misses_and_do_not_inflate_accuracy) ... ok
+test_pins_missing_wrong_runtime_wrong_header_or_wrong_digest (test_models.LocalTrialTests.test_pins_missing_wrong_runtime_wrong_header_or_wrong_digest) ... ok
+test_preflight_error_preserves_null_results_and_existing_evidence (test_models.LocalTrialTests.test_preflight_error_preserves_null_results_and_existing_evidence) ... ok
+test_status_is_inert_and_not_a_zero_score (test_models.LocalTrialTests.test_status_is_inert_and_not_a_zero_score) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.879s
+
+OK

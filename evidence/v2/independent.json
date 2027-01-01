@@ -1,0 +1,1180 @@
+{
+  "development": {
+    "all": {
+      "changes": {
+        "labels_to_restored": {
+          "new_pairs": 0,
+          "persistent_pairs": 2,
+          "resolved_pairs": 50
+        },
+        "pruner_to_supplemented": {
+          "new_pairs": 0,
+          "persistent_pairs": 2,
+          "resolved_pairs": 44
+        }
+      },
+      "scores": {
+        "aerobrowse": {
+          "best": 78,
+          "conflict_count": 46,
+          "distinct": 76,
+          "lost": 46,
+          "rows": 124,
+          "total": 124
+        },
+        "labels": {
+          "best": 72,
+          "conflict_count": 52,
+          "distinct": 70,
+          "lost": 52,
+          "rows": 124,
+          "total": 124
+        },
+        "restored": {
+          "best": 122,
+          "conflict_count": 2,
+          "distinct": 121,
+          "lost": 2,
+          "rows": 124,
+          "total": 124
+        },
+        "source": {
+          "best": 122,
+          "conflict_count": 2,
+          "distinct": 121,
+          "lost": 2,
+          "rows": 124,
+          "total": 124
+        },
+        "supplemented": {
+          "best": 122,
+          "conflict_count": 2,
+          "distinct": 121,
+          "lost": 2,
+          "rows": 124,
+          "total": 124
+        }
+      }
+    },
+    "checked_pair_reports": 62,
+    "family_scores": {
+      "Availability": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Content": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 0
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Controls": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 0
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 0
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 20,
+            "conflict_count": 0,
+            "distinct": 18,
+            "lost": 0,
+            "rows": 20,
+            "total": 20
+          },
+          "labels": {
+            "best": 20,
+            "conflict_count": 0,
+            "distinct": 18,
+            "lost": 0,
+            "rows": 20,
+            "total": 20
+          },
+          "restored": {
+            "best": 20,
+            "conflict_count": 0,
+            "distinct": 19,
+            "lost": 0,
+            "rows": 20,
+            "total": 20
+          },
+          "source": {
+            "best": 20,
+            "conflict_count": 0,
+            "distinct": 19,
+            "lost": 0,
+            "rows": 20,
+            "total": 20
+          },
+          "supplemented": {
+            "best": 20,
+            "conflict_count": 0,
+            "distinct": 19,
+            "lost": 0,
+            "rows": 20,
+            "total": 20
+          }
+        }
+      },
+      "Destination": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 4
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 6,
+            "conflict_count": 4,
+            "distinct": 6,
+            "lost": 4,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Form data": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Hidden context": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 2,
+            "resolved_pairs": 0
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 2,
+            "resolved_pairs": 0
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 2,
+            "conflict_count": 2,
+            "distinct": 2,
+            "lost": 2,
+            "rows": 4,
+            "total": 4
+          },
+          "labels": {
+            "best": 2,
+            "conflict_count": 2,
+            "distinct": 2,
+            "lost": 2,
+            "rows": 4,
+            "total": 4
+          },
+          "restored": {
+            "best": 2,
+            "conflict_count": 2,
+            "distinct": 2,
+            "lost": 2,
+            "rows": 4,
+            "total": 4
+          },
+          "source": {
+            "best": 2,
+            "conflict_count": 2,
+            "distinct": 2,
+            "lost": 2,
+            "rows": 4,
+            "total": 4
+          },
+          "supplemented": {
+            "best": 2,
+            "conflict_count": 2,
+            "distinct": 2,
+            "lost": 2,
+            "rows": 4,
+            "total": 4
+          }
+        }
+      },
+      "Presentation": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Relationships": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Semantics": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Structure": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Validation": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Widget state": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 5
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 5,
+            "conflict_count": 5,
+            "distinct": 5,
+            "lost": 5,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      }
+    },
+    "jsonl_sha256": {
+      "aerobrowse": "b56c54521269e784372d599115f1edf2ccc729d2ff41c85e3708b9bb986d6b17",
+      "labels": "18e2d27ab12015993dc948f672e88581a679951f753fbd086f07d337a277630d",
+      "restored": "e33b2a044e69461dbac02f584cb99a2a83f31588a971fc37b7300a12d97969bf",
+      "source": "e5c4f23a3d4bb5554226a34e12be05c77719cf9b76183da1131a595174ceb7be",
+      "supplemented": "c37d7275bf8b29058df7b349964f9c05f74bb16b9822f798a23c6c5d9d2c4ac5"
+    },
+    "verified_action_mappings": 124
+  },
+  "holdout": {
+    "all": {
+      "changes": {
+        "labels_to_restored": {
+          "new_pairs": 0,
+          "persistent_pairs": 5,
+          "resolved_pairs": 11
+        },
+        "pruner_to_supplemented": {
+          "new_pairs": 0,
+          "persistent_pairs": 0,
+          "resolved_pairs": 8
+        }
+      },
+      "scores": {
+        "aerobrowse": {
+          "best": 36,
+          "conflict_count": 8,
+          "distinct": 34,
+          "lost": 8,
+          "rows": 44,
+          "total": 44
+        },
+        "labels": {
+          "best": 28,
+          "conflict_count": 16,
+          "distinct": 26,
+          "lost": 16,
+          "rows": 44,
+          "total": 44
+        },
+        "restored": {
+          "best": 39,
+          "conflict_count": 5,
+          "distinct": 37,
+          "lost": 5,
+          "rows": 44,
+          "total": 44
+        },
+        "source": {
+          "best": 44,
+          "conflict_count": 0,
+          "distinct": 43,
+          "lost": 0,
+          "rows": 44,
+          "total": 44
+        },
+        "supplemented": {
+          "best": 44,
+          "conflict_count": 0,
+          "distinct": 42,
+          "lost": 0,
+          "rows": 44,
+          "total": 44
+        }
+      }
+    },
+    "checked_pair_reports": 22,
+    "controls": {
+      "changes": {
+        "labels_to_restored": {
+          "new_pairs": 0,
+          "persistent_pairs": 0,
+          "resolved_pairs": 0
+        },
+        "pruner_to_supplemented": {
+          "new_pairs": 0,
+          "persistent_pairs": 0,
+          "resolved_pairs": 0
+        }
+      },
+      "scores": {
+        "aerobrowse": {
+          "best": 12,
+          "conflict_count": 0,
+          "distinct": 10,
+          "lost": 0,
+          "rows": 12,
+          "total": 12
+        },
+        "labels": {
+          "best": 12,
+          "conflict_count": 0,
+          "distinct": 10,
+          "lost": 0,
+          "rows": 12,
+          "total": 12
+        },
+        "restored": {
+          "best": 12,
+          "conflict_count": 0,
+          "distinct": 10,
+          "lost": 0,
+          "rows": 12,
+          "total": 12
+        },
+        "source": {
+          "best": 12,
+          "conflict_count": 0,
+          "distinct": 11,
+          "lost": 0,
+          "rows": 12,
+          "total": 12
+        },
+        "supplemented": {
+          "best": 12,
+          "conflict_count": 0,
+          "distinct": 10,
+          "lost": 0,
+          "rows": 12,
+          "total": 12
+        }
+      }
+    },
+    "family_scores": {
+      "Editorial revision": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 1,
+            "resolved_pairs": 3
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 3
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 9,
+            "conflict_count": 3,
+            "distinct": 8,
+            "lost": 3,
+            "rows": 12,
+            "total": 12
+          },
+          "labels": {
+            "best": 8,
+            "conflict_count": 4,
+            "distinct": 7,
+            "lost": 4,
+            "rows": 12,
+            "total": 12
+          },
+          "restored": {
+            "best": 11,
+            "conflict_count": 1,
+            "distinct": 10,
+            "lost": 1,
+            "rows": 12,
+            "total": 12
+          },
+          "source": {
+            "best": 12,
+            "conflict_count": 0,
+            "distinct": 12,
+            "lost": 0,
+            "rows": 12,
+            "total": 12
+          },
+          "supplemented": {
+            "best": 12,
+            "conflict_count": 0,
+            "distinct": 11,
+            "lost": 0,
+            "rows": 12,
+            "total": 12
+          }
+        }
+      },
+      "Microgrid dispatch": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 1,
+            "resolved_pairs": 3
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 2
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 8,
+            "conflict_count": 2,
+            "distinct": 8,
+            "lost": 2,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 6,
+            "conflict_count": 4,
+            "distinct": 6,
+            "lost": 4,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 9,
+            "conflict_count": 1,
+            "distinct": 9,
+            "lost": 1,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      },
+      "Parcel dispatch": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 1,
+            "resolved_pairs": 3
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 2
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 10,
+            "conflict_count": 2,
+            "distinct": 9,
+            "lost": 2,
+            "rows": 12,
+            "total": 12
+          },
+          "labels": {
+            "best": 8,
+            "conflict_count": 4,
+            "distinct": 7,
+            "lost": 4,
+            "rows": 12,
+            "total": 12
+          },
+          "restored": {
+            "best": 11,
+            "conflict_count": 1,
+            "distinct": 10,
+            "lost": 1,
+            "rows": 12,
+            "total": 12
+          },
+          "source": {
+            "best": 12,
+            "conflict_count": 0,
+            "distinct": 11,
+            "lost": 0,
+            "rows": 12,
+            "total": 12
+          },
+          "supplemented": {
+            "best": 12,
+            "conflict_count": 0,
+            "distinct": 11,
+            "lost": 0,
+            "rows": 12,
+            "total": 12
+          }
+        }
+      },
+      "Venue scheduling": {
+        "changes": {
+          "labels_to_restored": {
+            "new_pairs": 0,
+            "persistent_pairs": 2,
+            "resolved_pairs": 2
+          },
+          "pruner_to_supplemented": {
+            "new_pairs": 0,
+            "persistent_pairs": 0,
+            "resolved_pairs": 1
+          }
+        },
+        "scores": {
+          "aerobrowse": {
+            "best": 9,
+            "conflict_count": 1,
+            "distinct": 9,
+            "lost": 1,
+            "rows": 10,
+            "total": 10
+          },
+          "labels": {
+            "best": 6,
+            "conflict_count": 4,
+            "distinct": 6,
+            "lost": 4,
+            "rows": 10,
+            "total": 10
+          },
+          "restored": {
+            "best": 8,
+            "conflict_count": 2,
+            "distinct": 8,
+            "lost": 2,
+            "rows": 10,
+            "total": 10
+          },
+          "source": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          },
+          "supplemented": {
+            "best": 10,
+            "conflict_count": 0,
+            "distinct": 10,
+            "lost": 0,
+            "rows": 10,
+            "total": 10
+          }
+        }
+      }
+    },
+    "jsonl_sha256": {
+      "aerobrowse": "909d7934d01c8d104a4c5222bcb89ed986f9280368dc3d8c5a56eeaa0b877357",
+      "labels": "cd78e46e664d236aa9837bbd0d48cf547ffc866c0b0c8ed64aa53ecf9b00dad5",
+      "restored": "6f4a9c524dfefa13332b68e540a2be234f51db329d9984cc4bdf09b09bb21f64",
+      "source": "d1c237d8fa3f43ac5125fe7b1d25e73cf265ca69d0d818f54f0844e64694881d",
+      "supplemented": "94ad337845b88e67adfb9ae11189790942de60447c02fe36abbb2244926b6ca9"
+    },
+    "probes": {
+      "changes": {
+        "labels_to_restored": {
+          "new_pairs": 0,
+          "persistent_pairs": 5,
+          "resolved_pairs": 11
+        },
+        "pruner_to_supplemented": {
+          "new_pairs": 0,
+          "persistent_pairs": 0,
+          "resolved_pairs": 8
+        }
+      },
+      "scores": {
+        "aerobrowse": {
+          "best": 24,
+          "conflict_count": 8,
+          "distinct": 24,
+          "lost": 8,
+          "rows": 32,
+          "total": 32
+        },
+        "labels": {
+          "best": 16,
+          "conflict_count": 16,
+          "distinct": 16,
+          "lost": 16,
+          "rows": 32,
+          "total": 32
+        },
+        "restored": {
+          "best": 27,
+          "conflict_count": 5,
+          "distinct": 27,
+          "lost": 5,
+          "rows": 32,
+          "total": 32
+        },
+        "source": {
+          "best": 32,
+          "conflict_count": 0,
+          "distinct": 32,
+          "lost": 0,
+          "rows": 32,
+          "total": 32
+        },
+        "supplemented": {
+          "best": 32,
+          "conflict_count": 0,
+          "distinct": 32,
+          "lost": 0,
+          "rows": 32,
+          "total": 32
+        }
+      }
+    },
+    "telemetry": {
+      "changed_observation_fields_by_pair": {
+        "actions, markdown": 1,
+        "markdown": 8,
+        "none": 13
+      },
+      "fields_tested": [
+        "title",
+        "original_chars",
+        "pruned_chars",
+        "reduction_pct"
+      ],
+      "pair_count": 22,
+      "same_score_and_conflicts_after_removal": true,
+      "sibling_differences": 0
+    },
+    "verified_action_mappings": 44
+  },
+  "manifest_sha256": {
+    "development": "dc863152ab9bb952c7d39e9ca7a4a39f091823fec8259f5aa4a23b9d9c85f013",
+    "holdout": "f077fdaf86d5b4d51d238a933382053e5f337b3258e6e11734be59019d782476",
+    "policy": "cdf51149b8bf16b389dae3947472ab06f04f1449adf4532bb71bc15852fa6407"
+  },
+  "original_release": {
+    "status": "NOT_REQUESTED"
+  },
+  "overlap": {
+    "case": 0,
+    "exact_task": 0,
+    "family_name": 0,
+    "source_bytes": 0
+  },
+  "scope": "Independent offline replay of frozen files, no live integrations",
+  "status": "PASS"
+}

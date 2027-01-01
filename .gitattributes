@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve original bytes and line endings of the reference implementation.
+reference/blindspot.py -text
+evidence/v2/integrations/aria-recording.json -text
+*.whl binary
+*.zip binary
+*.jpg binary

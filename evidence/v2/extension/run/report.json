@@ -1,0 +1,401 @@
+{
+  "scope": "exploratory external decision slices, no model",
+  "revision": "9817e4c9618092f2db8962e13690ed718d3f4db8",
+  "protocol_sha256": "c55d8c537a9999ed8bd0f85c4a123e09353cd33156d8fd917bf5da410de792ca",
+  "pass_sha256": "4f98827e0685a227914724d8ffb9a22f4a8519d4701a6a306d64433dede02aef",
+  "passes": 2,
+  "tasks": {
+    "click-button": {
+      "seeds": 128,
+      "included": 71,
+      "excluded": 57,
+      "exclusion_counts": {
+        "no unique winner": 16,
+        "single candidate": 41
+      },
+      "exclusions": [
+        {
+          "seed": 0,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 3,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 5,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 7,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 8,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 14,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 16,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 18,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 19,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 24,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 25,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 30,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 31,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 33,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 34,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 35,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 38,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 41,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 45,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 52,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 54,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 55,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 58,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 59,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 63,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 64,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 67,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 72,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 73,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 74,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 75,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 77,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 80,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 82,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 86,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 88,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 89,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 90,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 91,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 93,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 95,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 96,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 97,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 98,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 102,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 104,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 105,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 110,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 112,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 114,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 117,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 119,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 121,
+          "reason": "single candidate"
+        },
+        {
+          "seed": 122,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 123,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 124,
+          "reason": "no unique winner"
+        },
+        {
+          "seed": 127,
+          "reason": "no unique winner"
+        }
+      ],
+      "all_branches_per_pass": 274,
+      "positive": 144,
+      "negative": 130,
+      "comparison": {
+        "schema": 1,
+        "before": {
+          "rows": 71,
+          "distinct": 34,
+          "best": 54,
+          "total": 71,
+          "lost": 17,
+          "conflict_count": 13
+        },
+        "after": {
+          "rows": 71,
+          "distinct": 65,
+          "best": 71,
+          "total": 71,
+          "lost": 0,
+          "conflict_count": 0
+        },
+        "resolved_pairs": 39,
+        "persistent_pairs": 0,
+        "new_pairs": 0,
+        "resolved_examples": [
+          {
+            "cases": [
+              "click-button-1",
+              "click-button-84"
+            ],
+            "changed_pairs_in_group": 4
+          },
+          {
+            "cases": [
+              "click-button-2",
+              "click-button-29"
+            ],
+            "changed_pairs_in_group": 3
+          },
+          {
+            "cases": [
+              "click-button-4",
+              "click-button-12"
+            ],
+            "changed_pairs_in_group": 12
+          },
+          {
+            "cases": [
+              "click-button-9",
+              "click-button-26"
+            ],
+            "changed_pairs_in_group": 6
+          },
+          {
+            "cases": [
+              "click-button-21",
+              "click-button-79"
+            ],
+            "changed_pairs_in_group": 4
+          },
+          {
+            "cases": [
+              "click-button-23",
+              "click-button-108"
+            ],
+            "changed_pairs_in_group": 1
+          },
+          {
+            "cases": [
+              "click-button-43",
+              "click-button-71"
+            ],
+            "changed_pairs_in_group": 1
+          },
+          {
+            "cases": [
+              "click-button-47",
+              "click-button-57"
+            ],
+            "changed_pairs_in_group": 1
+          },
+          {
+            "cases": [
+              "click-button-51",
+              "click-button-68"
+            ],
+            "changed_pairs_in_group": 2
+          },
+          {
+            "cases": [
+              "click-button-61",
+              "click-button-100"
+            ],
+            "changed_pairs_in_group": 2
+          },
+          {
+            "cases": [
+              "click-button-81",
+              "click-button-85"
+            ],
+            "changed_pairs_in_group": 1
+          },
+          {
+            "cases": [
+              "click-button-92",
+              "click-button-126"
+            ],
+            "changed_pairs_in_group": 1
+          },
+          {
+            "cases": [
+              "click-button-94",
+              "click-button-118"
+            ],
+            "changed_pairs_in_group": 1
+          }
+        ],
+        "new_examples": []
+      }
+    },
+    "click-test-2": {
+      "seeds": 128,
+      "included": 128,
+      "excluded": 0,
+      "exclusion_counts": {},
+      "exclusions": [],
+      "all_branches_per_pass": 256,
+      "positive": 128,
+      "negative": 128,
+      "comparison": {
+        "schema": 1,
+        "before": {
+          "rows": 128,
+          "distinct": 1,
+          "best": 128,
+          "total": 128,
+          "lost": 0,
+          "conflict_count": 0
+        },
+        "after": {
+          "rows": 128,
+          "distinct": 118,
+          "best": 128,
+          "total": 128,
+          "lost": 0,
+          "conflict_count": 0
+        },
+        "resolved_pairs": 0,
+        "persistent_pairs": 0,
+        "new_pairs": 0,
+        "resolved_examples": [],
+        "new_examples": []
+      }
+    }
+  }
+}

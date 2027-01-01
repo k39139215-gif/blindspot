@@ -1,0 +1,49 @@
+test_bad_data_exits_two_with_line_number_and_no_partial_json (test_cli.AuditCommandTests.test_bad_data_exits_two_with_line_number_and_no_partial_json) ... ok
+test_explicit_empty_probe_cannot_silently_skip_the_diagnostic (test_cli.AuditCommandTests.test_explicit_empty_probe_cannot_silently_skip_the_diagnostic) ... ok
+test_gate_exits_one_only_above_the_threshold_and_keeps_json (test_cli.AuditCommandTests.test_gate_exits_one_only_above_the_threshold_and_keeps_json) ... ok
+test_gate_uses_complete_input_even_when_probe_finds_leakage (test_cli.AuditCommandTests.test_gate_uses_complete_input_even_when_probe_finds_leakage) ... ok
+test_invalid_flags_are_usage_errors (test_cli.AuditCommandTests.test_invalid_flags_are_usage_errors) ... ok
+test_terminal_limit_changes_display_only (test_cli.AuditCommandTests.test_terminal_limit_changes_display_only) ... ok
+test_improved_score_can_hide_a_regression (test_compare.ComparisonTest.test_improved_score_can_hide_a_regression) ... ok
+test_partition_counts_against_pairwise_enumeration (test_compare.ComparisonTest.test_partition_counts_against_pairwise_enumeration) ... ok
+test_reject_changed_contract (test_compare.ComparisonTest.test_reject_changed_contract) ... ok
+test_seats_both_directions_with_permuted_rows (test_compare.ComparisonTest.test_seats_both_directions_with_permuted_rows) ... ok
+test_collision_and_restoration (test_core.SeatTest.test_collision_and_restoration) ... ok
+test_consistent_control (test_core.SeatTest.test_consistent_control) ... ok
+test_duplicate_cases_and_empty_samples_rejected_in_python_api (test_exactness.BoundTests.test_duplicate_cases_and_empty_samples_rejected_in_python_api) ... ok
+test_frequency_beats_number_of_rows_and_metadata_never_splits_inputs (test_exactness.BoundTests.test_frequency_beats_number_of_rows_and_metadata_never_splits_inputs) ... ok
+test_matches_exhaustive_policy_search (test_exactness.BoundTests.test_matches_exhaustive_policy_search) ... ok
+test_tied_actions_and_worst_conflict_first (test_exactness.BoundTests.test_tied_actions_and_worst_conflict_first) ... ok
+test_changed_action_bindings_cannot_produce_a_false_positive (test_exactness.ObservationTests.test_changed_action_bindings_cannot_produce_a_false_positive) ... ok
+test_every_visible_channel_participates (test_exactness.ObservationTests.test_every_visible_channel_participates) ... ok
+test_nonce_can_hide_a_conflict_but_probe_does_not_rewrite_evidence (test_exactness.ObservationTests.test_nonce_can_hide_a_conflict_but_probe_does_not_rewrite_evidence) ... ok
+test_only_object_key_order_is_irrelevant (test_exactness.ObservationTests.test_only_object_key_order_is_irrelevant) ... ok
+test_probe_cannot_drop_required_channels_or_unknown_fields (test_exactness.ObservationTests.test_probe_cannot_drop_required_channels_or_unknown_fields) ... ok
+test_similar_values_are_not_collisions (test_exactness.ObservationTests.test_similar_values_are_not_collisions) ... ok
+test_action_bijections_and_local_references (test_fixtures.FixtureTest.test_action_bijections_and_local_references) ... ok
+test_counts_and_unique_cases (test_fixtures.FixtureTest.test_counts_and_unique_cases) ... ok
+test_each_gold_action_selects_the_unique_matching_element (test_fixtures.FixtureTest.test_each_gold_action_selects_the_unique_matching_element) ... ok
+test_hidden_context_stays_hidden_even_in_source (test_fixtures.FixtureTest.test_hidden_context_stays_hidden_even_in_source) ... ok
+test_negative_controls_have_only_the_intended_visible_differences (test_fixtures.FixtureTest.test_negative_controls_have_only_the_intended_visible_differences) ... ok
+test_one_discriminating_field_and_no_incidental_cues (test_fixtures.FixtureTest.test_one_discriminating_field_and_no_incidental_cues) ... ok
+test_custom_audit_does_not_execute_observation_markup (test_suite.DemoTests.test_custom_audit_does_not_execute_observation_markup) ... ok
+test_no_fallback_for_missing_component (test_suite.DemoTests.test_no_fallback_for_missing_component) ... ok
+test_offline_baselines_and_controls (test_suite.DemoTests.test_offline_baselines_and_controls) ... ok
+test_regressions_detect_pair_level_changes (test_suite.DemoTests.test_regressions_detect_pair_level_changes) ... ok
+test_replay_captured_evidence_without_installed_pruner (test_suite.DemoTests.test_replay_captured_evidence_without_installed_pruner) ... ok
+test_seat_examples_match_the_actual_demo (test_suite.DemoTests.test_seat_examples_match_the_actual_demo) ... ok
+test_standalone_report_and_export_roundtrip (test_suite.DemoTests.test_standalone_report_and_export_roundtrip) ... ok
+test_unmapped_targets_are_rejected (test_suite.DemoTests.test_unmapped_targets_are_rejected) ... ok
+test_aliases_with_different_ids_are_invalid_even_with_reordered_arguments (test_validation.InputTests.test_aliases_with_different_ids_are_invalid_even_with_reordered_arguments) ... ok
+test_bad_syntax_encoding_duplicates_and_nonfinite_numbers (test_validation.InputTests.test_bad_syntax_encoding_duplicates_and_nonfinite_numbers) ... ok
+test_distinct_numeric_tokens_survive_jsonl (test_validation.InputTests.test_distinct_numeric_tokens_survive_jsonl) ... ok
+test_empty_file_and_blank_lines (test_validation.InputTests.test_empty_file_and_blank_lines) ... ok
+test_invalid_values (test_validation.InputTests.test_invalid_values) ... ok
+test_required_keys (test_validation.InputTests.test_required_keys) ... ok
+test_same_target_with_different_arguments_or_operations_remains_valid (test_validation.InputTests.test_same_target_with_different_arguments_or_operations_remains_valid) ... ok
+test_utf8_bom_crlf_and_empty_lines (test_validation.InputTests.test_utf8_bom_crlf_and_empty_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 6.191s
+
+OK

@@ -1,0 +1,95 @@
+[
+  {
+    "pair": "seats",
+    "mode": "labels",
+    "witness": [
+      {
+        "case": "seats-a",
+        "correct": "1A",
+        "input": {
+          "task": "Select the only available seat",
+          "actions": [
+            {
+              "id": "1A",
+              "operation": "choose",
+              "target": "1A"
+            },
+            {
+              "id": "1B",
+              "operation": "choose",
+              "target": "1B"
+            }
+          ],
+          "tools": [],
+          "history": [],
+          "modalities": [
+            "text"
+          ],
+          "observation": [
+            {
+              "id": "1A",
+              "label": "1A"
+            },
+            {
+              "id": "1B",
+              "label": "1B"
+            }
+          ]
+        }
+      },
+      {
+        "case": "seats-b",
+        "correct": "1B",
+        "input": {
+          "task": "Select the only available seat",
+          "actions": [
+            {
+              "id": "1A",
+              "operation": "choose",
+              "target": "1A"
+            },
+            {
+              "id": "1B",
+              "operation": "choose",
+              "target": "1B"
+            }
+          ],
+          "tools": [],
+          "history": [],
+          "modalities": [
+            "text"
+          ],
+          "observation": [
+            {
+              "id": "1A",
+              "label": "1A"
+            },
+            {
+              "id": "1B",
+              "label": "1B"
+            }
+          ]
+        }
+      }
+    ],
+    "pages": [
+      "<div><button id=\"1A\">1A</button></div><div><button id=\"1B\" disabled=\"\">1B</button></div>",
+      "<div><button id=\"1A\" disabled=\"\">1A</button></div><div><button id=\"1B\">1B</button></div>"
+    ],
+    "bytes_before": 2882,
+    "bytes_after": 176,
+    "removed": [
+      "doctype",
+      "document",
+      "head",
+      "body",
+      "main",
+      "classes"
+    ],
+    "source_sha256": [
+      "817d701837c7c127f7706757244f66df76bf0c45e0f550398a4d1118f173ca02",
+      "77107c8897291ee3fd7d03d205bf8af91d4eb75d1b555f63e059ee10de9d46e8"
+    ],
+    "criterion": "No further single paired rule deletion retains the full sensor input and semantic tree."
+  }
+]

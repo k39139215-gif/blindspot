@@ -1,0 +1,129 @@
+Python 3.12.10 on Windows
+[0] python.exe -m unittest discover -s tests -v
+test_bad_data_exits_two_with_line_number_and_no_partial_json (test_cli.AuditCommandTests.test_bad_data_exits_two_with_line_number_and_no_partial_json) ... ok
+test_explicit_empty_probe_cannot_silently_skip_the_diagnostic (test_cli.AuditCommandTests.test_explicit_empty_probe_cannot_silently_skip_the_diagnostic) ... ok
+test_gate_exits_one_only_above_the_threshold_and_keeps_json (test_cli.AuditCommandTests.test_gate_exits_one_only_above_the_threshold_and_keeps_json) ... ok
+test_gate_uses_complete_input_even_when_probe_finds_leakage (test_cli.AuditCommandTests.test_gate_uses_complete_input_even_when_probe_finds_leakage) ... ok
+test_invalid_flags_are_usage_errors (test_cli.AuditCommandTests.test_invalid_flags_are_usage_errors) ... ok
+test_terminal_limit_changes_display_only (test_cli.AuditCommandTests.test_terminal_limit_changes_display_only) ... ok
+test_improved_score_can_hide_a_regression (test_compare.ComparisonTest.test_improved_score_can_hide_a_regression) ... ok
+test_partition_counts_against_pairwise_enumeration (test_compare.ComparisonTest.test_partition_counts_against_pairwise_enumeration) ... ok
+test_reject_changed_contract (test_compare.ComparisonTest.test_reject_changed_contract) ... ok
+test_seats_both_directions_with_permuted_rows (test_compare.ComparisonTest.test_seats_both_directions_with_permuted_rows) ... ok
+test_collision_and_restoration (test_core.SeatTest.test_collision_and_restoration) ... ok
+test_consistent_control (test_core.SeatTest.test_consistent_control) ... ok
+test_duplicate_cases_and_empty_samples_rejected_in_python_api (test_exactness.BoundTests.test_duplicate_cases_and_empty_samples_rejected_in_python_api) ... ok
+test_frequency_beats_number_of_rows_and_metadata_never_splits_inputs (test_exactness.BoundTests.test_frequency_beats_number_of_rows_and_metadata_never_splits_inputs) ... ok
+test_matches_exhaustive_policy_search (test_exactness.BoundTests.test_matches_exhaustive_policy_search) ... ok
+test_tied_actions_and_worst_conflict_first (test_exactness.BoundTests.test_tied_actions_and_worst_conflict_first) ... ok
+test_changed_action_bindings_cannot_produce_a_false_positive (test_exactness.ObservationTests.test_changed_action_bindings_cannot_produce_a_false_positive) ... ok
+test_every_visible_channel_participates (test_exactness.ObservationTests.test_every_visible_channel_participates) ... ok
+test_nonce_can_hide_a_conflict_but_probe_does_not_rewrite_evidence (test_exactness.ObservationTests.test_nonce_can_hide_a_conflict_but_probe_does_not_rewrite_evidence) ... ok
+test_only_object_key_order_is_irrelevant (test_exactness.ObservationTests.test_only_object_key_order_is_irrelevant) ... ok
+test_probe_cannot_drop_required_channels_or_unknown_fields (test_exactness.ObservationTests.test_probe_cannot_drop_required_channels_or_unknown_fields) ... ok
+test_similar_values_are_not_collisions (test_exactness.ObservationTests.test_similar_values_are_not_collisions) ... ok
+test_action_bijections_and_local_references (test_fixtures.FixtureTest.test_action_bijections_and_local_references) ... ok
+test_counts_and_unique_cases (test_fixtures.FixtureTest.test_counts_and_unique_cases) ... ok
+test_each_gold_action_selects_the_unique_matching_element (test_fixtures.FixtureTest.test_each_gold_action_selects_the_unique_matching_element) ... ok
+test_hidden_context_stays_hidden_even_in_source (test_fixtures.FixtureTest.test_hidden_context_stays_hidden_even_in_source) ... ok
+test_negative_controls_have_only_the_intended_visible_differences (test_fixtures.FixtureTest.test_negative_controls_have_only_the_intended_visible_differences) ... ok
+test_one_discriminating_field_and_no_incidental_cues (test_fixtures.FixtureTest.test_one_discriminating_field_and_no_incidental_cues) ... ok
+test_custom_audit_does_not_execute_observation_markup (test_suite.DemoTests.test_custom_audit_does_not_execute_observation_markup) ... ok
+test_no_fallback_for_missing_component (test_suite.DemoTests.test_no_fallback_for_missing_component) ... ok
+test_offline_baselines_and_controls (test_suite.DemoTests.test_offline_baselines_and_controls) ... ok
+test_regressions_detect_pair_level_changes (test_suite.DemoTests.test_regressions_detect_pair_level_changes) ... ok
+test_replay_captured_evidence_without_installed_pruner (test_suite.DemoTests.test_replay_captured_evidence_without_installed_pruner) ... ok
+test_seat_examples_match_the_actual_demo (test_suite.DemoTests.test_seat_examples_match_the_actual_demo) ... ok
+test_standalone_report_and_export_roundtrip (test_suite.DemoTests.test_standalone_report_and_export_roundtrip) ... ok
+test_unmapped_targets_are_rejected (test_suite.DemoTests.test_unmapped_targets_are_rejected) ... ok
+test_aliases_with_different_ids_are_invalid_even_with_reordered_arguments (test_validation.InputTests.test_aliases_with_different_ids_are_invalid_even_with_reordered_arguments) ... ok
+test_bad_syntax_encoding_duplicates_and_nonfinite_numbers (test_validation.InputTests.test_bad_syntax_encoding_duplicates_and_nonfinite_numbers) ... ok
+test_distinct_numeric_tokens_survive_jsonl (test_validation.InputTests.test_distinct_numeric_tokens_survive_jsonl) ... ok
+test_empty_file_and_blank_lines (test_validation.InputTests.test_empty_file_and_blank_lines) ... ok
+test_invalid_values (test_validation.InputTests.test_invalid_values) ... ok
+test_required_keys (test_validation.InputTests.test_required_keys) ... ok
+test_same_target_with_different_arguments_or_operations_remains_valid (test_validation.InputTests.test_same_target_with_different_arguments_or_operations_remains_valid) ... ok
+test_utf8_bom_crlf_and_empty_lines (test_validation.InputTests.test_utf8_bom_crlf_and_empty_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 6.521s
+
+OK
+[0] python.exe -m blindspot demo --check
+Blindspot | 62 authored pairs | one forced choice | no model
+Labels + IDs              72/124 (58.1%)   70 distinct   52 conflicts
+Labels + fields           122/124 (98.4%)   121 distinct   2 conflicts
+HTML source               122/124 (98.4%)   121 distinct   2 conflicts
+
+Select the only available seat  |  same labels, different answers
+  seats-a -> 1A   seats-b -> 1B
+  Restoring disabled changes the sample ceiling from 1/2 to 2/2.
+
+Offline report: blindspot-report\index.html
+Regression check passed.
+[0] python.exe -m blindspot demo --check --aerobrowse --out live
+Blindspot | 62 authored pairs | one forced choice | no model
+Labels + IDs              72/124 (58.1%)   70 distinct   52 conflicts
+Labels + fields           122/124 (98.4%)   121 distinct   2 conflicts
+HTML source               122/124 (98.4%)   121 distinct   2 conflicts
+AeroBrowse pruner         78/124 (62.9%)   76 distinct   46 conflicts
+Pruner + our fields       122/124 (98.4%)   121 distinct   2 conflicts
+
+Select the only available seat  |  same labels, different answers
+  seats-a -> 1A   seats-b -> 1B
+  Restoring disabled changes the sample ceiling from 1/2 to 2/2.
+
+Offline report: live\index.html
+Regression check passed.
+All five JSONL files matched the captured run byte for byte.
+[0] python.exe -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir wheels .
+[0] python.exe -m venv venv
+[0] python.exe -m pip install --no-index --no-deps blindspot_agent_evals-0.1.0-py3-none-any.whl
+[0] blindspot.exe --version
+0.1.0
+[0] blindspot.exe demo --check
+Blindspot | 62 authored pairs | one forced choice | no model
+Labels + IDs              72/124 (58.1%)   70 distinct   52 conflicts
+Labels + fields           122/124 (98.4%)   121 distinct   2 conflicts
+HTML source               122/124 (98.4%)   121 distinct   2 conflicts
+
+Select the only available seat  |  same labels, different answers
+  seats-a -> 1A   seats-b -> 1B
+  Restoring disabled changes the sample ceiling from 1/2 to 2/2.
+
+Offline report: blindspot-report\index.html
+Regression check passed.
+Installed wheel and clean source produced identical baseline reports.
+[2] blindspot.exe demo --aerobrowse --out absent
+blindspot: AeroBrowse with SemanticPruner is required for --aerobrowse. Run the default demo for offline baselines.
+[1] blindspot.exe audit seats.jsonl --max-conflicts 0 --html witness.html
+Blindspot | one forced choice | sample ceiling
+Complete input            1/2 (50.0%)   1 distinct   1 conflicts
+  'seats-a' -> '1A' vs 'seats-b' -> '1B'   lost weight 1
+[0] blindspot.exe audit seats-restored.jsonl --max-conflicts 0
+Blindspot | one forced choice | sample ceiling
+Complete input            2/2 (100.0%)   2 distinct   0 conflicts
+[0] blindspot.exe compare seats.jsonl seats-restored.jsonl --fail-on-new
+Blindspot | paired observations | one-choice sample ceilings
+Before                    1/2 (50.0%)   1 distinct   1 conflicts
+After                     2/2 (100.0%)   2 distinct   0 conflicts
+Contradictory case pairs: 1 resolved, 0 persistent, 0 new
+  resolved: 'seats-a' and 'seats-b'
+[1] blindspot.exe compare seats-restored.jsonl seats.jsonl --fail-on-new
+Blindspot | paired observations | one-choice sample ceilings
+Before                    2/2 (100.0%)   2 distinct   0 conflicts
+After                     1/2 (50.0%)   1 distinct   1 conflicts
+Contradictory case pairs: 0 resolved, 0 persistent, 1 new
+  new: 'seats-a' and 'seats-b'
+[0] blindspot.exe compare aerobrowse.jsonl supplemented.jsonl --fail-on-new
+Blindspot | paired observations | one-choice sample ceilings
+Before                    78/124 (62.9%)   76 distinct   46 conflicts
+After                     122/124 (98.4%)   121 distinct   2 conflicts
+Contradictory case pairs: 44 resolved, 2 persistent, 0 new
+  resolved: 'seats-a' and 'seats-b'
+  resolved: 'editable-a' and 'editable-b'
+  resolved: 'required-a' and 'required-b'
+[0] blindspot.exe audit trace-ids.jsonl --probe trace_id --json
+Trace-ID probe reproduced 4/4 and 3/4.
+Wheel SHA-256 87452a3a9deed5f0246a1e57ad27cf6070951fe934fd445b8f98fcc9e35bcdf6
+PASS

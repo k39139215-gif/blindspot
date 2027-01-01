@@ -1,0 +1,72 @@
+{
+  "rust": {
+    "distinct": 76,
+    "conflicts": 46,
+    "ceiling_weight": 78,
+    "sha256": "df6c8f54c4a4e79d72fdb37a69d394ed325de68a080b4ac6fd407cfd420d3c58",
+    "parity": 124,
+    "without_numeric_telemetry": {
+      "distinct": 76,
+      "conflicts": 46,
+      "ceiling_weight": 78
+    },
+    "control_conflicts": 0
+  },
+  "browser-use": {
+    "distinct": 79,
+    "conflicts": 43,
+    "ceiling_weight": 81,
+    "sha256": "6362348151c327913be0288768fea46a89649830feebaff96fee08fdf73ab85f",
+    "parity": 124,
+    "without_numeric_telemetry": {
+      "distinct": 79,
+      "conflicts": 43,
+      "ceiling_weight": 81
+    },
+    "control_conflicts": 0
+  },
+  "browser-use-declared": {
+    "distinct": 79,
+    "conflicts": 43,
+    "ceiling_weight": 81,
+    "sha256": "6362348151c327913be0288768fea46a89649830feebaff96fee08fdf73ab85f",
+    "parity": 124,
+    "without_numeric_telemetry": {
+      "distinct": 79,
+      "conflicts": 43,
+      "ceiling_weight": 81
+    },
+    "control_conflicts": 0
+  },
+  "playwright-component": {
+    "distinct": 90,
+    "conflicts": 32,
+    "ceiling_weight": 92,
+    "sha256": "8337727e9a4111770babcdb59395280717a7fcd188a23bbb2f2ee2cfdd9f6029",
+    "parity": 124,
+    "without_numeric_telemetry": {
+      "distinct": 90,
+      "conflicts": 32,
+      "ceiling_weight": 92
+    },
+    "control_conflicts": 0
+  },
+  "external": {
+    "colors": [
+      30,
+      0,
+      32
+    ],
+    "labels": [
+      13,
+      7,
+      22
+    ],
+    "order": [
+      "distinct",
+      "conflicts",
+      "ceiling_weight"
+    ],
+    "branches": 128
+  }
+}

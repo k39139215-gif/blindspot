@@ -1,0 +1,16 @@
+Synthetic seat picker | one decision | equally likely pages
+
+Labels only
+Distinct inputs: 1/2. Conflicting groups: 1.
+Best possible one-choice score on this sample: 1/2 (50.0%)
+  page-1 -> correct action 1A | {"buttons":[{"id":"1A"},{"id":"1B"}],"task":"Select the only available seat"}
+  page-2 -> correct action 1B | {"buttons":[{"id":"1A"},{"id":"1B"}],"task":"Select the only available seat"}
+Witness: page-1 and page-2 have identical input, but require 1A and 1B. Check labels and omitted information.
+
+Labels with disabled state
+Distinct inputs: 2/2. Conflicting groups: 0.
+Best possible one-choice score on this sample: 2/2 (100.0%)
+  page-1 -> correct action 1A | {"buttons":[{"disabled":false,"id":"1A"},{"disabled":true,"id":"1B"}],"task":"Select the only available seat"}
+  page-2 -> correct action 1B | {"buttons":[{"disabled":true,"id":"1A"},{"disabled":false,"id":"1B"}],"task":"Select the only available seat"}
+
+These are sample ceilings. No model was run.

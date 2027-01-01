@@ -1,0 +1,99 @@
+{
+  "rust": {
+    "reproduced_jsonl_sha256": "df6c8f54c4a4e79d72fdb37a69d394ed325de68a080b4ac6fd407cfd420d3c58",
+    "same_bytes_as_original": true,
+    "captured": 124,
+    "provenance": {
+      "python": "3.12.10",
+      "platform": "Windows",
+      "source_sha256": "167d2e05978586f7e9968b5916b3e3fc72c75e71bc19452d63cb45ee602dfd5d",
+      "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "binary_sha256": "7e53993cc018318b0e9504a40d4c404f7e94e3606c06baac2cb36531948252ea",
+      "harness_sha256": "1a0ca1c063069545a4a122ca6649bf32c67b538d1287c23e97fa19726559664c",
+      "repeat_identical": true,
+      "runs": 2,
+      "browser_launched": false
+    },
+    "toolchain_notes": "The initial WSL build encountered SIGBUS and I/O errors. Rebuilt in an isolated Windows GNU harness from the hash-verified source copy with the original Cargo.lock. Missing build dependencies staged under work with SHA-256 checks. No upstream edits.",
+    "tool_packages": [
+      "mingw-w64-x86_64-zlib-1.4-4-any.pkg.tar.zst 57031061359aa7e9b6c5817dde7c175b42c87d16cece37569780bba192da697b",
+      "mingw-w64-x86_64-zstd-1.6.0-1-any.pkg.tar.zst a923bc374cafd840cc05d7a35cafe84b3a8623469afe47c847ebc77509f82d7d",
+      "mingw-w64-x86_64-gettext-runtime-1.0-2-any.pkg.tar.zst 3eedf443f19de20214241dcf82c1791ac5c962dc01538fc2c1e17a02d71d91de",
+      "mingw-w64-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst 50e915aa36fdbe6c84acc8954e939275609ba051cdb4eeeff3884453c28efde0",
+      "mingw-w64-x86_64-binutils-2.47-6-any.pkg.tar.zst ff59f27d0a27337e0f363258a6ccc6bc81b5d2d16c836c84457800bf80fe541c"
+    ]
+  },
+  "browser-use": {
+    "reproduced_jsonl_sha256": "6362348151c327913be0288768fea46a89649830feebaff96fee08fdf73ab85f",
+    "same_bytes_as_original": true,
+    "captured": 124,
+    "provenance": {
+      "python": "3.12.10",
+      "platform": "Windows",
+      "source_sha256": "5bd068cd0d804d98ada09881b274a0a200491b042ee344ac1e0e6e8ca417586d",
+      "functions": [
+        "_preprocess_markdown_content",
+        "convert_html_to_markdown"
+      ],
+      "extract_images": false,
+      "repeat_identical": true,
+      "runs": 2,
+      "browser_launched": false,
+      "upstream_dependency_match": false,
+      "full_package_imported": false,
+      "limits": "Pure converter on fixture HTML only. No Browser Use DOM service or agent session."
+    }
+  },
+  "browser-use-declared": {
+    "reproduced_jsonl_sha256": "6362348151c327913be0288768fea46a89649830feebaff96fee08fdf73ab85f",
+    "same_bytes_as_original": true,
+    "captured": 124,
+    "provenance": {
+      "python": "3.12.10",
+      "platform": "Windows",
+      "source_sha256": "5bd068cd0d804d98ada09881b274a0a200491b042ee344ac1e0e6e8ca417586d",
+      "functions": [
+        "_preprocess_markdown_content",
+        "convert_html_to_markdown"
+      ],
+      "extract_images": false,
+      "repeat_identical": true,
+      "runs": 2,
+      "browser_launched": false,
+      "upstream_dependency_match": true,
+      "full_package_imported": false,
+      "limits": "Pure converter on fixture HTML only. No Browser Use DOM service or agent session."
+    }
+  },
+  "playwright-component": {
+    "reproduced_jsonl_sha256": "8337727e9a4111770babcdb59395280717a7fcd188a23bbb2f2ee2cfdd9f6029",
+    "same_bytes_as_original": true,
+    "captured": 124,
+    "provenance": {
+      "python": "3.12.10",
+      "platform": "Windows",
+      "recording_sha256": "72d0b263b9cdabdf957c4c391d0c55f6aaf436784ad7d50ca2905e5b1c621971",
+      "environment": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "runs": 2,
+      "repeat_identical": true,
+      "boxes": false,
+      "mode": "default",
+      "document_checks_per_row": 2,
+      "locator_api": false,
+      "viewport": [
+        800,
+        400
+      ],
+      "recorder_sha256": "04ca4f456a3b2422f79042a1655c81b142b9e2b5ca6c84f81ffb172881a1076b"
+    },
+    "raw_recording_byte_identical": true
+  },
+  "playwright": {
+    "status": "NOT_RUN",
+    "captured": 0,
+    "callable_checked": true,
+    "version": "1.62.0",
+    "reason": "The authorized in-app browser has no Python Locator handoff and reported Chrome 159.0.0.0. The protocol requires a Python async Locator in Chromium 151.0.7922.34."
+  }
+}

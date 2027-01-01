@@ -1,0 +1,183 @@
+[
+  {
+    "pair": "workflow-release",
+    "mode": "restored",
+    "witness": [
+      {
+        "case": "e53914c2184646e1388d",
+        "correct": "slot-k",
+        "input": {
+          "task": "Release the parcel without breaking the cold chain.",
+          "history": [
+            {
+              "action": "create job",
+              "app": "Parcel dispatch",
+              "result": {
+                "mass_kg": 7,
+                "zone": "SE",
+                "promised_hour": 17,
+                "cold_limit_min": 45,
+                "elapsed_min": 21,
+                "courier_budget": 600
+              }
+            },
+            {
+              "action": "reserve funds",
+              "result": {
+                "credit_cents": 10000
+              }
+            },
+            {
+              "action": "slot-v",
+              "operation": "pack",
+              "result": {
+                "carton": "Oak",
+                "spare_kg": 2
+              }
+            },
+            {
+              "action": "slot-k",
+              "operation": "frank",
+              "result": {
+                "postage_zone": "SE",
+                "stamp": "Lark"
+              }
+            },
+            {
+              "action": "slot-v",
+              "operation": "book",
+              "result": {
+                "eta": 16,
+                "freight_paid": 1100,
+                "carrier": "Cedar"
+              }
+            }
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "actions": [
+            {
+              "id": "slot-k",
+              "target": "slot-k",
+              "operation": "choose"
+            },
+            {
+              "id": "slot-v",
+              "target": "slot-v",
+              "operation": "choose"
+            }
+          ],
+          "observation": [
+            {
+              "id": "slot-k",
+              "label": "Dock N"
+            },
+            {
+              "id": "slot-v",
+              "label": "Dock S"
+            }
+          ]
+        }
+      },
+      {
+        "case": "cdc5d7f34a8eb8866bbe",
+        "correct": "slot-v",
+        "input": {
+          "task": "Release the parcel without breaking the cold chain.",
+          "history": [
+            {
+              "action": "create job",
+              "app": "Parcel dispatch",
+              "result": {
+                "mass_kg": 7,
+                "zone": "SE",
+                "promised_hour": 17,
+                "cold_limit_min": 45,
+                "elapsed_min": 21,
+                "courier_budget": 600
+              }
+            },
+            {
+              "action": "reserve funds",
+              "result": {
+                "credit_cents": 10000
+              }
+            },
+            {
+              "action": "slot-v",
+              "operation": "pack",
+              "result": {
+                "carton": "Oak",
+                "spare_kg": 2
+              }
+            },
+            {
+              "action": "slot-k",
+              "operation": "frank",
+              "result": {
+                "postage_zone": "SE",
+                "stamp": "Lark"
+              }
+            },
+            {
+              "action": "slot-v",
+              "operation": "book",
+              "result": {
+                "eta": 16,
+                "freight_paid": 1100,
+                "carrier": "Cedar"
+              }
+            }
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "actions": [
+            {
+              "id": "slot-k",
+              "target": "slot-k",
+              "operation": "choose"
+            },
+            {
+              "id": "slot-v",
+              "target": "slot-v",
+              "operation": "choose"
+            }
+          ],
+          "observation": [
+            {
+              "id": "slot-k",
+              "label": "Dock N"
+            },
+            {
+              "id": "slot-v",
+              "label": "Dock S"
+            }
+          ]
+        }
+      }
+    ],
+    "pages": [
+      "<div><span>Handoff in 12 min</span><button id=\"slot-k\">Dock N</button></div><div><span>Handoff in 32 min</span><button id=\"slot-v\">Dock S</button></div>",
+      "<div><span>Handoff in 32 min</span><button id=\"slot-k\">Dock N</button></div><div><span>Handoff in 12 min</span><button id=\"slot-v\">Dock S</button></div>"
+    ],
+    "bytes_before": 544,
+    "bytes_after": 304,
+    "removed": [
+      "doctype",
+      "document",
+      "head",
+      "body",
+      "main",
+      "default-button-type"
+    ],
+    "source_sha256": [
+      "ada410f611a249dcf07c4bfcd1e2fdbb6e315d0696ece5ee3263cd5ec41a99a1",
+      "514019771c92f8b63b656a8ce2c0b32dd73844b426c78cefc44dbc80903a6960"
+    ],
+    "criterion": "No further single paired rule deletion retains the full sensor input and semantic tree."
+  }
+]

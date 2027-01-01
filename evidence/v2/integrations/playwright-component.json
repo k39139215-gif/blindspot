@@ -1,0 +1,154 @@
+{
+  "status": "CAPTURED",
+  "adapter": "playwright-component",
+  "metrics": {
+    "scope": "development only",
+    "expected": 124,
+    "captured": 124,
+    "excluded": 0,
+    "split_lf_sha256": "e5c4f23a3d4bb5554226a34e12be05c77719cf9b76183da1131a595174ceb7be",
+    "pin": {
+      "component": "playwright-core InjectedScript.ariaSnapshot (in-app fixture DOM)",
+      "version": "1.62.0",
+      "bundle_sha256": "3258d1cf334c6afc95f22aa9c292436cb976b391e0437f1359c83b84f0cb9d66",
+      "contract": "default ARIA YAML, boxes off, fixture answer IDs supplied separately"
+    },
+    "parity": {
+      "action_bindings_and_envelope": 124,
+      "native_numeric_action_maps": null,
+      "screenshots": 0,
+      "additional_tools_available": [],
+      "history_rows": 2,
+      "tool_observation_rows": 2
+    },
+    "score": {
+      "rows": 124,
+      "distinct": 90,
+      "best": 92,
+      "total": 124,
+      "lost": 32,
+      "conflict_count": 32
+    },
+    "vs_source": {
+      "new_pairs": 30,
+      "resolved_pairs": 0,
+      "persistent_pairs": 2
+    },
+    "families": {
+      "Availability": {
+        "rows": 10,
+        "distinct": 7,
+        "best": 7,
+        "total": 10,
+        "lost": 3,
+        "conflict_count": 3
+      },
+      "Content": {
+        "rows": 10,
+        "distinct": 10,
+        "best": 10,
+        "total": 10,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Controls": {
+        "rows": 20,
+        "distinct": 18,
+        "best": 20,
+        "total": 20,
+        "lost": 0,
+        "conflict_count": 0
+      },
+      "Destination": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Form data": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Hidden context": {
+        "rows": 4,
+        "distinct": 2,
+        "best": 2,
+        "total": 4,
+        "lost": 2,
+        "conflict_count": 2
+      },
+      "Presentation": {
+        "rows": 10,
+        "distinct": 5,
+        "best": 5,
+        "total": 10,
+        "lost": 5,
+        "conflict_count": 5
+      },
+      "Relationships": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Semantics": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Structure": {
+        "rows": 10,
+        "distinct": 9,
+        "best": 9,
+        "total": 10,
+        "lost": 1,
+        "conflict_count": 1
+      },
+      "Validation": {
+        "rows": 10,
+        "distinct": 6,
+        "best": 6,
+        "total": 10,
+        "lost": 4,
+        "conflict_count": 4
+      },
+      "Widget state": {
+        "rows": 10,
+        "distinct": 9,
+        "best": 9,
+        "total": 10,
+        "lost": 1,
+        "conflict_count": 1
+      }
+    }
+  },
+  "capture_lf_sha256": "8337727e9a4111770babcdb59395280717a7fcd188a23bbb2f2ee2cfdd9f6029",
+  "provenance": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "recording_sha256": "72d0b263b9cdabdf957c4c391d0c55f6aaf436784ad7d50ca2905e5b1c621971",
+    "environment": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "runs": 2,
+    "repeat_identical": true,
+    "boxes": false,
+    "mode": "default",
+    "document_checks_per_row": 2,
+    "locator_api": false,
+    "viewport": [
+      800,
+      400
+    ],
+    "recorder_sha256": "04ca4f456a3b2422f79042a1655c81b142b9e2b5ca6c84f81ffb172881a1076b"
+  }
+}

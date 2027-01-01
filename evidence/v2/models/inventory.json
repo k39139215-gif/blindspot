@@ -1,0 +1,87 @@
+{
+  "observed_utc": "2026-12-31T04:56:33.5395088Z",
+  "status": "NOT_RUN",
+  "reason": "No suitable authorized local model and runtime identified within the checked locations.",
+  "ollama_store_files": 0,
+  "running_local_model_processes": 0,
+  "extensions_checked": [
+    "*.gguf",
+    "*.safetensors",
+    "genai_config.json",
+    "pytorch_model*.bin",
+    "*ggml*.bin",
+    "ollama.exe",
+    "llama-cli.exe",
+    "llama-server.exe",
+    "lms.exe"
+  ],
+  "locations": [
+    {
+      "profile_relative": ".cache/huggingface/hub",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": ".lmstudio/models",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": ".cache/lm-studio/models",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "AppData/Local/nomic.ai/GPT4All",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "AppData/Local/Programs/Ollama",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "AppData/Local/Programs/LM Studio",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "AppData/Local/llama.cpp",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "models",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": "Documents/Models",
+      "exists": false,
+      "matching_files": null
+    },
+    {
+      "profile_relative": ".ollama/models",
+      "exists": true,
+      "matching_files": 0
+    },
+    {
+      "profile_relative": ".cache",
+      "exists": true,
+      "matching_files": 0
+    },
+    {
+      "profile_relative": "Downloads",
+      "exists": true,
+      "matching_files": 0
+    },
+    {
+      "profile_relative": "AppData/Local/uv/cache",
+      "exists": true,
+      "matching_files": 0
+    }
+  ],
+  "model_calls": 0,
+  "network_requests": 0
+}

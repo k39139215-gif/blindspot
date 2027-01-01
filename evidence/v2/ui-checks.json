@@ -1,0 +1,71 @@
+{
+  "asset_sha256": "7ae884c55e174bc0483330ad3d058706431b4af54178f505b9f23a7fad5956f8",
+  "scope": "Manual Codex in-app browser checks over loopback. Desktop and narrow viewport emulation. No physical mobile device or direct file navigation.",
+  "preview_bytes": [
+    74254,
+    57878,
+    77553
+  ],
+  "previews": {
+    "desktop": {
+      "bytes": 74254,
+      "sha256": "72d251ccda1df49ae110114ee1c752a99fb868336ee0151769ad9351bc801b66"
+    },
+    "mobile": {
+      "bytes": 57878,
+      "sha256": "509bf2f11345c2e7afd21112aca0dd640c46630dd382ee1617e96ef53dfb31ce"
+    },
+    "external": {
+      "bytes": 77553,
+      "sha256": "a729b6956db0a17ccdf617c23125bd15cd8917d187a043bea50314d3660c71fd"
+    }
+  },
+  "viewports": [
+    "1280x720",
+    "1280x820",
+    "390x844",
+    "390x1024",
+    "320x640"
+  ],
+  "checks": {
+    "quick_demo": [
+      "seats 1/2 to 2/2",
+      "color 1/2 to 2/2",
+      "control 2/2 to 2/2",
+      "selected pair links and complete inputs"
+    ],
+    "matched_python_row_counts": [
+      124,
+      44,
+      32,
+      71,
+      128
+    ],
+    "imports": [
+      "duplicate key rejected on line 1",
+      "reverse seats: 1 new conflict, 2/2 to 1/2",
+      "file chooser accepted both JSONLs",
+      "1 and 1.0 distinct",
+      "markup rendered as text, zero images or imported preview frames"
+    ],
+    "filters": [
+      "unresolved workflows (5)",
+      "controls (6)"
+    ],
+    "browser_console_errors_final_tab": 0
+  },
+  "exports": [
+    {
+      "kind": "restored development seat pair",
+      "bytes": 718,
+      "sha256": "392bb089c00d26e25be7a6b55d9aa5e5a53d78d9654e1da7c217dada2c070026",
+      "matches_python": true
+    },
+    {
+      "kind": "reduced seats",
+      "bytes": 2042,
+      "sha256": "23b27b77c048000d2e934dfdc792c4b088ebe44f31fee2ecd6a9bda2fd2a685a",
+      "matches_python": true
+    }
+  ]
+}

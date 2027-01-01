@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "before": {
+    "rows": 124,
+    "distinct": 76,
+    "best": 78,
+    "total": 124,
+    "lost": 46,
+    "conflict_count": 46
+  },
+  "after": {
+    "rows": 124,
+    "distinct": 121,
+    "best": 122,
+    "total": 124,
+    "lost": 2,
+    "conflict_count": 2
+  },
+  "resolved_pairs": 44,
+  "persistent_pairs": 2,
+  "new_pairs": 0,
+  "resolved_examples": [
+    {
+      "cases": [
+        "seats-a",
+        "seats-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "editable-a",
+        "editable-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "required-a",
+        "required-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "keyboard-a",
+        "keyboard-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "partial-a",
+        "partial-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "subscribed-a",
+        "subscribed-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "muted-a",
+        "muted-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "disclosure-a",
+        "disclosure-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "workflow-a",
+        "workflow-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "tab-a",
+        "tab-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "invalid-a",
+        "invalid-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "capacity-a",
+        "capacity-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "minimum-a",
+        "minimum-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "increment-a",
+        "increment-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "pattern-a",
+        "pattern-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "inventory-a",
+        "inventory-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "autofill-a",
+        "autofill-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "long-code-a",
+        "long-code-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "contacts-a",
+        "contacts-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "format-a",
+        "format-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "described-a",
+        "described-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "labelled-a",
+        "labelled-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "panel-a",
+        "panel-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "form-owner-a",
+        "form-owner-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "tooltip-a",
+        "tooltip-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "blank-a",
+        "blank-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "download-a",
+        "download-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "language-a",
+        "language-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "alternate-a",
+        "alternate-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "expired-a",
+        "expired-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "emphasis-a",
+        "emphasis-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "highlight-a",
+        "highlight-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "citation-a",
+        "citation-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "aside-a",
+        "aside-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "color-a",
+        "color-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "border-a",
+        "border-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "opacity-a",
+        "opacity-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "size-a",
+        "size-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "decoration-a",
+        "decoration-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "alias-a",
+        "alias-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "shortcut-a",
+        "shortcut-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "busy-a",
+        "busy-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "popup-a",
+        "popup-b"
+      ],
+      "changed_pairs_in_group": 1
+    },
+    {
+      "cases": [
+        "locale-a",
+        "locale-b"
+      ],
+      "changed_pairs_in_group": 1
+    }
+  ],
+  "new_examples": []
+}

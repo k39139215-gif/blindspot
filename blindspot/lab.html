@@ -1,0 +1,2237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>Blindspot · Trace explorer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --base: #0e1115;
+        --panel: #15191e;
+        --edge: #2b323b;
+        --ink: #f3f5f7;
+        --dim: #a7b1bf;
+        --accent: #94e3cc;
+        --warn: #ffca82;
+        --red: #ff9f9d;
+        --mono: ui-monospace, Consolas, monospace;
+        font:
+          15px/1.45 "Segoe UI Variable Text",
+          "Segoe UI",
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--base);
+        font-optical-sizing: auto;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      pre {
+        margin: 0;
+      }
+      body {
+        background: radial-gradient(ellipse at 75% -25%, #17322f66, transparent 50%);
+        min-height: 100vh;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #39414b;
+        background: #1c222a;
+        border-radius: 8px;
+        min-width: 0;
+        max-width: 100%;
+        padding: 8px 12px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      button {
+        transition:
+          transform 0.32s cubic-bezier(0.2, 1.5, 0.4, 1),
+          background-color 0.2s,
+          border-color 0.2s;
+      }
+      button:hover,
+      select:hover {
+        background: #262e37;
+        border-color: #617082;
+      }
+      button:active {
+        transform: scale(0.966);
+        transition-duration: 45ms;
+      }
+      button[aria-pressed="true"],
+      .active {
+        background: #233933;
+        color: var(--accent);
+        border-color: #3a6257;
+      }
+      .primary,
+      .primary:hover {
+        background: var(--accent);
+        color: #10221e;
+        border-color: transparent;
+        font-weight: 650;
+      }
+      .primary:hover {
+        background: #b3efde;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      ::selection {
+        background: #356c60;
+        color: white;
+      }
+      header {
+        background: #11151ada;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--edge);
+      }
+      .wrap {
+        width: min(1420px, 94%);
+        margin: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .bar {
+        min-height: 70px;
+        padding: 12px 0;
+      }
+      .brand {
+        font-weight: 670;
+        font-size: 21px;
+        letter-spacing: -0.7px;
+        gap: 12px;
+      }
+      .brand span {
+        font-size: 14px;
+        font-weight: 450;
+        color: var(--dim);
+        letter-spacing: 0;
+        border-left: 1px solid #434b57;
+        padding-left: 14px;
+      }
+      .mark {
+        height: 26px;
+        width: 26px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        mask: linear-gradient(135deg, black 43%, transparent 43% 55%, black 55%);
+      }
+      .mark:after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 100%;
+        background: var(--accent);
+      }
+      small,
+      .muted,
+      footer {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .kicker {
+        font: 600 11px/1.5 var(--mono);
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        border-bottom: 1px solid var(--edge);
+        margin: 0 0 22px;
+        padding: 23px 0;
+        gap: 16px;
+      }
+      .stats > div + div {
+        border-left: 1px solid var(--edge);
+        padding-left: clamp(15px, 2vw, 35px);
+      }
+      .stats strong {
+        font-size: clamp(23px, 2.1vw, 32px);
+        letter-spacing: -1px;
+        font-weight: 560;
+        line-height: 1.2;
+        display: block;
+        font-variant-numeric: tabular-nums;
+        margin-top: 4px;
+      }
+      .good,
+      .Resolved {
+        color: var(--accent);
+      }
+      .Persistent,
+      .Conflict {
+        color: var(--warn);
+      }
+      .New {
+        color: var(--red);
+      }
+      .Control,
+      .Distinct,
+      .Consistent,
+      .Single {
+        color: #acc8f8;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: clamp(222px, 23vw, 310px) minmax(0, 1fr);
+        gap: clamp(18px, 2.6vw, 42px);
+      }
+      .layout > * {
+        min-width: 0;
+      }
+      aside {
+        border-right: 1px solid var(--edge);
+        padding-right: 18px;
+      }
+      aside input,
+      aside select {
+        width: 100%;
+        margin-top: 9px;
+        padding: 8px 11px;
+      }
+      #list {
+        overflow: auto;
+        max-height: 68vh;
+        margin-top: 13px;
+        scrollbar-width: thin;
+        scrollbar-color: #374144 transparent;
+      }
+      #list button {
+        background: transparent;
+        border: 1px solid transparent;
+        display: block;
+        text-align: left;
+        width: 100%;
+        padding: 11px 12px;
+        overflow-wrap: anywhere;
+        margin-bottom: 4px;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      #list small {
+        display: block;
+        font-size: 12px;
+        font-weight: 450;
+        margin-top: 5px;
+      }
+      #list button:hover {
+        background: #1a2027;
+      }
+      #list button[aria-pressed="true"] {
+        background: #1d2b2b;
+        border-color: #33504c;
+        color: var(--ink);
+      }
+      h1 {
+        font-size: clamp(22px, 2.2vw, 34px);
+        letter-spacing: -0.038em;
+        line-height: 1.18;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        margin: 9px 0 15px;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.02em;
+        font-weight: 580;
+      }
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      section,
+      article {
+        min-width: 0;
+      }
+      .tag {
+        font: 600 12px var(--mono);
+        letter-spacing: 0.2px;
+      }
+      .segment {
+        display: inline-flex;
+        padding: 3px;
+        background: #090c10;
+        border: 1px solid var(--edge);
+        border-radius: 10px;
+        gap: 2px;
+      }
+      .segment button {
+        border: 0;
+        border-radius: 6px;
+        padding: 6px 12px;
+        background: transparent;
+        color: var(--dim);
+      }
+      .segment button[aria-pressed="true"] {
+        background: #2b343d;
+        box-shadow: 0 1px 4px #0005;
+        color: white;
+      }
+      .worlds {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin: 14px 0;
+      }
+      .world {
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .pad {
+        padding: 14px 17px;
+      }
+      .world .row {
+        gap: 6px;
+      }
+      .answer {
+        font: 600 14px var(--mono);
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      iframe {
+        height: 124px;
+        border: 0;
+        width: 100%;
+        background: #fff;
+        display: block;
+        pointer-events: none;
+      }
+      code,
+      pre {
+        font: 13px/1.55 var(--mono);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        tab-size: 2;
+      }
+      pre {
+        max-height: 300px;
+        overflow: auto;
+        scrollbar-width: thin;
+        margin-top: 8px;
+      }
+      .item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 14px;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      .item:last-child {
+        border: 0;
+      }
+      .token {
+        font: 13px/1.5 var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .signal {
+        background: #213b34;
+        color: #a2ecd8;
+        border-radius: 5px;
+        padding: 1px 5px;
+      }
+      .diff {
+        padding: 15px 18px;
+        border: 1px solid #34404b;
+        border-radius: 12px;
+        background: linear-gradient(110deg, #1c242c, #161c21);
+        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+      }
+      .diff p {
+        margin: 5px 0;
+      }
+      .diff code {
+        display: block;
+        color: var(--accent);
+        margin-top: 6px;
+        max-height: 110px;
+        overflow: auto;
+      }
+      details {
+        margin: 12px 0;
+        border-top: 1px solid var(--edge);
+        padding: 11px 0 0;
+      }
+      summary {
+        color: #c4ceda;
+      }
+      summary:hover {
+        color: white;
+      }
+      #selection {
+        margin-top: 8px;
+      }
+      #selection select {
+        max-width: 45%;
+      }
+      footer {
+        padding: 22px 0 34px;
+        line-height: 1.6;
+      }
+      #notice {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      dialog {
+        background: #151b21f7;
+        backdrop-filter: blur(18px);
+        border: 1px solid #3c4652;
+        border-radius: 18px;
+        width: min(660px, 94vw);
+        padding: 24px;
+        color: var(--ink);
+        box-shadow: 0 20px 100px #0008;
+      }
+      dialog::backdrop {
+        background: #0009;
+      }
+      dialog p {
+        margin: 10px 0;
+      }
+      label {
+        font-weight: 550;
+        font-size: 14px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 95px;
+        margin: 7px 0;
+        font: 13px/1.5 var(--mono);
+        background: #0c1014;
+        resize: vertical;
+      }
+      input[type="file"] {
+        font-size: 12px;
+        padding: 6px;
+      }
+      #error,
+      #fatal {
+        color: var(--red);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #error {
+        min-height: 23px;
+      }
+      #exports {
+        gap: 8px;
+        margin-top: 15px;
+      }
+      #manual {
+        margin-top: 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 820px) {
+        .layout {
+          display: block;
+        }
+        .wrap {
+          width: 92%;
+        }
+        aside {
+          border: 0;
+          padding: 0;
+          margin-bottom: 20px;
+        }
+        .filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        #list {
+          display: flex;
+          overflow-x: auto;
+          margin-top: 8px;
+          scroll-snap-type: x proximity;
+        }
+        #list button {
+          flex: 0 0 210px;
+          scroll-snap-align: start;
+        }
+        #list button small {
+          margin-top: 3px;
+        }
+        .stats {
+          padding: 16px 0;
+          margin-bottom: 15px;
+        }
+        .bar {
+          gap: 12px;
+        }
+        .bar .row {
+          flex-grow: 1;
+        }
+        .bar select {
+          flex-grow: 1;
+        }
+        .stats strong {
+          font-size: 21px;
+        }
+        .kicker {
+          letter-spacing: 0.8px;
+        }
+        .stats > div + div {
+          padding-left: 10px;
+        }
+        .pad {
+          padding: 12px;
+        }
+        .worlds {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 580px) {
+        .worlds {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: 1.4fr 1fr;
+          gap: 14px 8px;
+        }
+        .stats > div:nth-child(3) {
+          border: 0;
+          padding: 0;
+        }
+        .stats strong {
+          font-size: 23px;
+        }
+        button,
+        select,
+        input {
+          font-size: 14px;
+          padding: 9px;
+        }
+        .segment button {
+          padding: 7px 12px;
+        }
+        .bar .row {
+          gap: 6px;
+        }
+        .bar select {
+          width: 110px;
+        }
+        .brand span {
+          padding-left: 10px;
+        }
+        .worlds iframe {
+          height: 118px;
+        }
+        dialog {
+          padding: 16px;
+        }
+        .world .pad {
+          padding: 12px 16px;
+        }
+        .bar button {
+          flex: 1 0 auto;
+        }
+        .item {
+          gap: 6px 9px;
+        }
+        #selection select {
+          max-width: 100%;
+          width: 100%;
+        }
+        #list button {
+          padding: 9px;
+          flex-basis: 190px;
+        }
+      }
+      @media (max-width: 580px) {
+        .bar select {
+          flex-basis: 100%;
+        }
+        .bar .row {
+          flex-basis: 100%;
+        }
+        .bar .brand {
+          justify-content: center;
+        }
+        .bar button {
+          flex: 1;
+        }
+        .bar {
+          gap: 9px;
+        }
+        .worlds {
+          margin: 10px 0;
+        }
+        .stats {
+          padding: 12px 0;
+          gap: 12px;
+        }
+        .stats strong {
+          font-size: 21px;
+        }
+        .layout aside {
+          margin-bottom: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+      /* The short walkthrough is driven by the same exact-input scorer as the explorer. */
+      #guide {
+        width: min(1000px, 92%);
+        margin: clamp(18px, 3.5vh, 40px) auto 32px;
+      }
+      .mode-buttons {
+        gap: 4px;
+        padding: 3px;
+        background: #080b0f88;
+        border-radius: 11px;
+        border: 1px solid var(--edge);
+      }
+      .mode-buttons button,
+      .tour-tabs button {
+        background: transparent;
+        color: var(--dim);
+        border-color: transparent;
+        padding: 7px 13px;
+      }
+      .mode-buttons button[aria-pressed="true"],
+      .tour-tabs button[aria-pressed="true"] {
+        background: #252d35;
+        color: var(--ink);
+        box-shadow:
+          inset 0 1px #ffffff0f,
+          0 2px 5px #0003;
+      }
+      .mode-buttons button:hover,
+      .tour-tabs button:hover {
+        color: var(--ink);
+        background-color: #243038;
+      }
+      .guide-top {
+        gap: 12px;
+      }
+      .tour-tabs {
+        display: flex;
+        gap: 3px;
+        border-bottom: 1px solid var(--edge);
+        padding-bottom: 9px;
+      }
+      .tour-tabs button {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .tour-tabs button span {
+        font: 12px var(--mono);
+        color: var(--accent);
+      }
+      .guide-heading {
+        margin: 19px 0 18px;
+      }
+      .guide-heading h1 {
+        font-size: clamp(25px, 3.05vw, 40px);
+        margin: 3px 0 6px;
+        font-weight: 610;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+      .guide-heading p {
+        color: #b9c3d0;
+        font-size: 15px;
+        max-width: 68ch;
+      }
+      #tourOrigin {
+        margin: 0;
+        color: var(--dim);
+        font: 12px/1.5 var(--mono);
+      }
+      .tour-worlds {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .tour-card {
+        background: #161c22;
+        border-radius: 16px;
+        border: 1px solid #323c46;
+        overflow: hidden;
+        box-shadow:
+          inset 0 1px #ffffff05,
+          0 6px 20px #0002;
+      }
+      .tour-card > header {
+        padding: 12px 19px;
+        background: transparent;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .tour-card h2 {
+        font-size: 16px;
+      }
+      .tour-card .correct {
+        font-size: 14px;
+        color: #b7c4ce;
+      }
+      .correct b {
+        color: var(--accent);
+        font: 650 15px var(--mono);
+        margin-left: 6px;
+      }
+      .scene {
+        min-height: 116px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: radial-gradient(ellipse at 50% -30%, #34425065, transparent 78%), #11161c;
+        box-shadow: inset 0 -1px #ffffff12;
+        padding: 15px 10px;
+      }
+      .seat-icon {
+        width: 76px;
+        height: 63px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        border-radius: 12px 12px 15px 15px;
+        border: 1px solid #98e9d4;
+        border-bottom: 6px solid #56ac96;
+        color: #0e3028;
+        font: 700 19px var(--mono);
+        background: linear-gradient(175deg, #aceddc, #7cd6be);
+        box-shadow:
+          0 4px 9px #0004,
+          inset 0 1px 0 #fff7;
+      }
+      .seat-icon::before,
+      .seat-icon::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        height: 27px;
+        width: 6px;
+        border-radius: 4px;
+        background: #6abbab;
+        border: 1px solid #1c5347;
+      }
+      .seat-icon::before {
+        left: -4px;
+      }
+      .seat-icon::after {
+        right: -4px;
+      }
+      .seat-icon.unavailable {
+        background: repeating-linear-gradient(135deg, #313a45 0 4px, #2b333d 4px 8px);
+        border-color: #455363;
+        color: #abb5c1;
+        text-decoration: line-through;
+      }
+      .seat-icon.unavailable::before,
+      .seat-icon.unavailable::after {
+        background: #455161;
+        border-color: #27333e;
+      }
+      .scene figure {
+        margin: 0;
+        text-align: center;
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+      }
+      .scene figcaption {
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .scene.swatches {
+        gap: clamp(10px, 2vw, 22px);
+      }
+      .swatch {
+        display: block;
+        width: clamp(35px, 4.25vw, 52px);
+        aspect-ratio: 1;
+        border-radius: 9px;
+        box-shadow:
+          inset 0 0 0 1px #ffffff40,
+          0 2px 8px #0003;
+      }
+      .play-area {
+        width: 162px;
+        height: 122px;
+        position: relative;
+        background: #ffffff07;
+        border: 1px dashed #586270;
+        border-radius: 10px;
+      }
+      .play-area span {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        font: 600 13px var(--mono);
+        width: 40px;
+        height: 40px;
+        border: 1px solid #7689a1;
+        border-radius: 7px;
+        background: #334154;
+      }
+      .agent-summary {
+        padding: 13px 19px 15px;
+        min-height: 104px;
+      }
+      .agent-summary > div {
+        font: 13px/1.65 var(--mono);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin-top: 3px;
+        align-items: center;
+      }
+      .agent-summary .label-cell {
+        color: #d4dbe4;
+      }
+      .agent-summary .signal {
+        animation: enterSignal 0.28s cubic-bezier(0.2, 0.95, 0.3, 1.21);
+      }
+      @keyframes enterSignal {
+        from {
+          opacity: 0.82;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .tour-result {
+        margin-top: 17px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        border: 1px solid #564638;
+        background: linear-gradient(110deg, #2b241e, #1b1c1c);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 24px;
+        align-items: center;
+      }
+      .tour-result[data-clear="true"] {
+        background: linear-gradient(110deg, #172b28, #161f22);
+        border-color: #335e54;
+      }
+      #tourStatus {
+        color: var(--warn);
+        font-weight: 610;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      [data-clear="true"] #tourStatus {
+        color: var(--accent);
+      }
+      #tourWhy {
+        color: #c6ccd3;
+        font-size: 14px;
+        margin-top: 3px;
+        max-width: 54ch;
+      }
+      .score-line {
+        border-left: 1px solid #ffffff22;
+        padding-left: 22px;
+        min-width: 124px;
+      }
+      #tourScore {
+        font: 600 29px/1.2 var(--mono);
+        letter-spacing: -1px;
+        display: block;
+      }
+      #tourReveal {
+        padding: 12px 19px;
+        min-height: 46px;
+      }
+      #tourReveal[aria-pressed="true"] {
+        background: #263b37;
+        border-color: #4b766b;
+        color: #beefdf;
+      }
+      .tour-footer {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-top: 14px;
+      }
+      .tour-footnote {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--dim);
+      }
+      .tour-footer button {
+        border-color: transparent;
+        background: none;
+        color: var(--accent);
+        padding: 7px 0;
+      }
+      .tour-footer button:hover {
+        text-decoration: underline;
+      }
+      #tourInputs pre {
+        padding: 12px;
+        background: #0a0d11;
+        border-radius: 9px;
+      }
+      #tourInputs {
+        margin-top: 14px;
+      }
+      #tourPair {
+        font-variant-numeric: tabular-nums;
+      }
+      #tourPair span {
+        font-size: 13px;
+      }
+      #tourPair b {
+        font: 600 15px var(--mono);
+      }
+      #tourLink {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      #guide .kicker {
+        font-size: 11px;
+        letter-spacing: 1.25px;
+      }
+      @media (max-width: 890px) {
+        .tour-result {
+          grid-template-columns: 1fr auto;
+          gap: 14px;
+        }
+        #tourReveal {
+          grid-column: 1/-1;
+        }
+        .guide-top {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .tour-tabs {
+          width: 100%;
+          justify-content: flex-start;
+        }
+        .tour-card > header,
+        .agent-summary {
+          padding: 12px;
+        }
+        .bar {
+          gap: 8px;
+        }
+      }
+      @media (max-width: 620px) {
+        #guide {
+          margin-top: 14px;
+          width: 94%;
+        }
+        #headerActions {
+          width: 100%;
+          flex-basis: 100%;
+        }
+        .bar .mode-buttons {
+          flex-grow: 0;
+          flex-basis: auto;
+          gap: 0;
+        }
+        .bar .mode-buttons button {
+          flex: auto;
+          padding: 6px 9px;
+          font-size: 13px;
+        }
+        .bar .brand {
+          flex-basis: auto;
+          flex-grow: 0;
+          font-size: 19px;
+          gap: 8px;
+        }
+        .brand .mark {
+          height: 22px;
+          width: 22px;
+        }
+        .tour-tabs {
+          padding-bottom: 7px;
+          gap: 3px;
+        }
+        .tour-tabs button {
+          font-size: 13px;
+          font-weight: 540;
+          padding: 8px 6px;
+          gap: 5px;
+          flex: auto;
+          justify-content: center;
+        }
+        .tour-tabs button span {
+          font-size: 11px;
+        }
+        .guide-heading {
+          margin: 12px 0;
+        }
+        .guide-heading h1 {
+          font-size: clamp(22px, 6.1vw, 28px);
+        }
+        .guide-heading p {
+          font-size: 14px;
+          line-height: 1.4;
+        }
+        .tour-card > header {
+          padding: 9px 10px;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .tour-card h2,
+        .correct b {
+          font-size: 14px;
+        }
+        .tour-card .correct {
+          font-size: 12px;
+        }
+        .tour-worlds {
+          gap: 8px;
+        }
+        .tour-card {
+          border-radius: 12px;
+        }
+        .scene {
+          gap: 11px;
+          min-height: 93px;
+          padding: 10px 3px;
+        }
+        .scene figcaption {
+          font-size: 11px;
+        }
+        .seat-icon {
+          width: clamp(46px, 13vw, 64px);
+          height: 46px;
+          font-size: 16px;
+        }
+        .scene.swatches {
+          display: grid;
+          grid-template-columns: auto auto;
+          gap: 7px 11px;
+        }
+        .swatches figure {
+          gap: 2px;
+        }
+        .swatch {
+          width: 31px;
+        }
+        .play-area {
+          transform: scale(0.84);
+          flex: 0 0 162px;
+        }
+        .agent-summary {
+          padding: 10px 9px;
+          min-height: 92px;
+        }
+        .agent-summary > div {
+          font-size: 12px;
+          gap: 1px 4px;
+          line-height: 1.45;
+        }
+        .agent-summary .signal {
+          padding: 1px 3px;
+        }
+        #guide .kicker {
+          font-size: 10px;
+          letter-spacing: 0.95px;
+        }
+        .tour-result {
+          margin-top: 10px;
+          padding: 12px;
+          gap: 11px;
+        }
+        #tourStatus {
+          font-size: 16px;
+          line-height: 1.25;
+        }
+        #tourWhy {
+          font-size: 13px;
+          line-height: 1.4;
+        }
+        #tourOrigin {
+          font-size: 11px;
+        }
+        .score-line {
+          padding-left: 12px;
+          min-width: 76px;
+        }
+        #tourScore {
+          font-size: 24px;
+        }
+        .tour-footer {
+          gap: 5px;
+          padding-top: 10px;
+        }
+        .tour-footer button {
+          font-size: 14px;
+        }
+        #tourInputs {
+          margin-top: 7px;
+        }
+      }
+      @media (max-width: 360px) {
+        .play-area {
+          transform: scale(0.72);
+        }
+        .tour-tabs button {
+          font-size: 12px;
+        }
+        .seat-icon {
+          width: 42px;
+        }
+        .scene {
+          gap: 7px;
+        }
+        .scene figcaption {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .agent-summary .signal {
+          animation: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .agent-summary .kicker {
+          display: block;
+          line-height: 1.5;
+          min-height: 30px;
+        }
+        .agent-summary .label-cell {
+          white-space: nowrap;
+        }
+        .mode-buttons button,
+        .tour-tabs button {
+          min-height: 38px;
+        }
+        .agent-summary > div {
+          padding-top: 2px;
+        }
+      }
+      .tour-card > header {
+        backdrop-filter: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row spread bar">
+        <div class="row brand">
+          <i class="mark"></i>
+          Blindspot
+        </div>
+        <div class="row mode-buttons" role="group" aria-label="Report view">
+          <button id="quick">Quick demo</button><button id="browse">Trace explorer</button>
+        </div>
+        <div id="headerActions" class="row">
+          <select id="dataset" aria-label="Dataset"></select>
+          <button id="replay">Replay checks</button>
+          <button class="primary" id="import">Import JSONL</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <noscript>Enable JavaScript for this offline report.</noscript>
+      <p id="fatal" role="alert"></p>
+      <section id="guide" hidden class="wrap" aria-label="Guided comparison">
+        <div class="row spread guide-top">
+          <nav class="tour-tabs" aria-label="Guided examples">
+            <button id="tourSeats"><span>01</span> Seats</button>
+            <button id="tourColors"><span>02</span> Color</button>
+            <button id="tourControl"><span>03</span> Control</button>
+          </nav>
+          <small id="tourOrigin"></small>
+        </div>
+        <div class="guide-heading">
+          <h1 id="tourTitle"></h1>
+          <p id="tourIntro"></p>
+        </div>
+        <div class="tour-worlds" id="tourCards"></div>
+        <div class="tour-result" id="tourResult">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="tourStatus"></h2>
+            <p id="tourWhy"></p>
+          </div>
+          <div class="score-line">
+            <span class="kicker">Pair ceiling</span><strong id="tourScore"></strong>
+          </div>
+          <button id="tourReveal" class="primary">Reveal disabled state</button>
+        </div>
+        <div class="tour-footer">
+          <p class="tour-footnote" aria-live="polite" id="tourPair"></p>
+          <button id="tourLink">Inspect in explorer →</button>
+        </div>
+        <details id="tourInputs">
+          <summary>Compare complete agent inputs</summary>
+          <div class="worlds" id="tourPayloads"></div>
+        </details>
+        <p class="tour-footnote">
+          The diagrams show page state. The agent receives text only and must choose once. The ceiling is the
+          best possible score on this pair. No model is running.
+        </p>
+      </section>
+
+      <div id="workspace" class="wrap">
+        <div class="stats">
+          <div>
+            <span class="kicker">Sample ceiling</span>
+            <strong id="bound"></strong>
+          </div>
+          <div>
+            <span class="kicker">Resolved pairs</span>
+            <strong class="good" id="fixed"></strong>
+          </div>
+          <div>
+            <span class="kicker">Unresolved</span>
+            <strong class="Persistent" id="left"></strong>
+          </div>
+          <div>
+            <span class="kicker">New conflicts</span>
+            <strong id="new"></strong>
+          </div>
+        </div>
+        <div class="layout">
+          <aside>
+            <div class="row spread">
+              <h2>Decisions</h2>
+              <span class="muted" id="count"></span>
+            </div>
+            <div class="filters">
+              <select id="filter" aria-label="Filter decisions"></select>
+              <input
+                type="search"
+                id="search"
+                placeholder="Find a task or ID"
+                aria-label="Find a task or ID"
+              />
+            </div>
+            <div id="list"></div>
+          </aside>
+          <section>
+            <div id="detail">
+              <div class="row spread">
+                <span id="family" class="kicker"></span>
+                <span class="tag" id="state"></span>
+              </div>
+              <h1 id="title"></h1>
+              <div class="row spread">
+                <div class="segment">
+                  <button id="before"></button>
+                  <button id="after"></button>
+                </div>
+                <span id="identity" class="muted"></span>
+              </div>
+              <div class="worlds" id="worlds"></div>
+              <article class="diff" id="diff"></article>
+              <div id="exports" class="row">
+                <button id="export">Export pair JSONL</button>
+                <button id="reduce">Export reduced repro</button>
+                <small id="savings"></small>
+              </div>
+              <details id="details">
+                <summary>Complete agent inputs</summary>
+                <div class="worlds" id="inputs"></div>
+              </details>
+            </div>
+            <details id="manual">
+              <summary>Choose any two worlds</summary>
+              <div class="row" id="selection">
+                <select id="first" aria-label="World A"></select>
+                <select id="second" aria-label="World B"></select>
+                <button id="inspect">Inspect</button>
+              </div>
+            </details>
+            <p id="notice" role="status"></p>
+            <footer>
+              <span id="metrics"></span>
+              <br />
+              Ceilings assume one forced choice per exact input. Counts of contradictory pairs are unweighted.
+              Answers and case IDs remain outside the agent input. No model runs here.
+            </footer>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="importTitle">
+      <div class="row spread">
+        <h2 id="importTitle">Import local traces</h2>
+        <button id="close">Cancel</button>
+      </div>
+      <p class="muted">
+        Choose a UTF-8 JSONL file or paste one decision per line. A second trace can change only the
+        observation for each case. Files stay in this tab. Up to 500 rows and 4 MiB per trace.
+      </p>
+      <div class="row spread">
+        <label for="a">Before · required</label>
+        <input aria-label="Before file" type="file" id="fileA" accept=".jsonl,.txt" />
+      </div>
+      <textarea id="a" spellcheck="false" placeholder="Paste before JSONL"></textarea>
+      <div class="row spread">
+        <label for="b">After · optional</label>
+        <input aria-label="After file" type="file" id="fileB" accept=".jsonl,.txt" />
+      </div>
+      <textarea id="b" spellcheck="false" placeholder="Paste after JSONL"></textarea>
+      <p id="error" role="alert"></p>
+      <div class="row spread">
+        <button id="example">Load seat example</button>
+        <button class="primary" id="apply">Analyze traces</button>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">
+      @@DATA@@
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      function element(tag, value, cls) {
+        const el = document.createElement(tag);
+        if (value !== undefined) el.textContent = value;
+        if (cls) el.className = cls;
+        return el;
+      }
+      function check(ok, msg) {
+        if (!ok) throw Error(msg);
+      }
+      // JSON.parse would discard repeated keys and collapse 1.0, 1e0 and 1. Keep the input tokens.
+      class Numeric {
+        constructor(raw) {
+          this.raw = raw;
+        }
+      }
+      const object = (x) =>
+        x !== null && typeof x === "object" && !Array.isArray(x) && !(x instanceof Numeric);
+      const nested = (x) => object(x) || Array.isArray(x);
+      function parse(line) {
+        const token =
+          /[ \t\r\n]*("(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|[\[\]{}:,])/y;
+        let pos = 0;
+        function next() {
+          token.lastIndex = pos;
+          const m = token.exec(line);
+          check(m, "Expected JSON at column " + (pos + 1));
+          pos = token.lastIndex;
+          return m[1];
+        }
+        function value(t, depth) {
+          check(depth < 100, "More than 100 nesting levels. Use the CLI.");
+          if (t === "[" || t === "{") {
+            const array = t === "[",
+              result = array ? [] : Object.create(null),
+              end = array ? "]" : "}";
+            let k = next();
+            if (k === end) return result;
+            for (;;) {
+              if (array) result.push(value(k, depth + 1));
+              else {
+                check(k.startsWith('"'), "Expected a quoted key");
+                const key = JSON.parse(k);
+                check(!Object.hasOwn(result, key), "Duplicate key " + key);
+                check(next() === ":", "Expected a colon");
+                result[key] = value(next(), depth + 1);
+              }
+              const sep = next();
+              if (sep === end) return result;
+              check(sep === ",", "Expected a comma");
+              k = next();
+            }
+          }
+          if (/^[-0-9]/.test(t)) return new Numeric(t);
+          check(/^(["tfn])/.test(t), "Expected a JSON value");
+          return JSON.parse(t);
+        }
+        const result = value(next(), 0);
+        check(/^[ \t\r\n]*$/.test(line.slice(pos)), "Trailing data");
+        return result;
+      }
+      function encode(v, indent = -1) {
+        if (v instanceof Numeric) return v.raw;
+        if (!nested(v)) return JSON.stringify(v);
+        const arr = Array.isArray(v),
+          keys = Object.keys(v),
+          pad = indent < 0 ? "" : "\n" + " ".repeat(indent),
+          step = indent < 0 ? "" : pad + "  ";
+        if (!arr) keys.sort();
+        const parts = keys.map(
+          (k) =>
+            (arr ? "" : JSON.stringify(k) + (indent < 0 ? ":" : ": ")) +
+            encode(v[k], indent < 0 ? -1 : indent + 2),
+        );
+        return (
+          (arr ? "[" : "{") + (parts.length ? step + parts.join("," + step) + pad : "") + (arr ? "]" : "}")
+        );
+      }
+      const blank = (s) => /^[\s\x1c-\x1f\x85]*$/u.test(s.replace(/\ufeff/g, "x"));
+      function validate(r) {
+        const text = (v, k) => check(typeof v === "string" && !blank(v), "Expected nonempty " + k);
+        check(object(r), "Expected a row object");
+        for (const key of Object.keys(r))
+          check(
+            ["case", "correct", "family", "weight", "input", "meta"].includes(key),
+            "Unexpected field " + key,
+          );
+        text(r.case, "case");
+        text(r.correct, "correct");
+        if ("family" in r) text(r.family, "family");
+        check(!("meta" in r) || object(r.meta), "meta must be an object");
+        if ("weight" in r)
+          check(
+            r.weight instanceof Numeric &&
+              /^[1-9]\d{0,15}$/.test(r.weight.raw) &&
+              BigInt(r.weight.raw) <= 9007199254740991n,
+            "Expected integer weight from 1 to 2^53−1",
+          );
+        const v = r.input;
+        check(object(v) && "observation" in v, "Missing input.observation");
+        text(v.task, "input.task");
+        for (const k of ["actions", "modalities", "tools", "history"])
+          check(Array.isArray(v[k]), "Expected input." + k + " array");
+        v.modalities.forEach((m) => text(m, "modality"));
+        check(
+          v.modalities.length && new Set(v.modalities).size === v.modalities.length,
+          "Expected distinct modalities",
+        );
+        const ids = new Set(),
+          defs = new Set();
+        for (const a of v.actions) {
+          check(object(a), "Expected an action object");
+          for (const k of ["id", "operation", "target"]) text(a[k], "action." + k);
+          const { id, ...def } = a;
+          const signature = encode(def);
+          check(!ids.has(id) && !defs.has(signature), "Duplicate action ID or definition");
+          ids.add(id);
+          defs.add(signature);
+        }
+        check(ids.has(r.correct), "Correct must match a visible action ID");
+      }
+      function read(raw, side) {
+        check(new TextEncoder().encode(raw).length <= 4194304, side + " exceeds 4 MiB. Use the CLI.");
+        const seen = new Set(),
+          rows = [];
+        raw
+          .replace(/^\ufeff/, "")
+          .split("\n")
+          .forEach((line, i) => {
+            if (blank(line)) return;
+            try {
+              const row = parse(line);
+              validate(row);
+              check(!seen.has(row.case), "Duplicate case ID");
+              seen.add(row.case);
+              check(rows.length < 500, "More than 500 rows. Use the CLI.");
+              rows.push(row);
+            } catch (e) {
+              throw Error(side + " line " + (i + 1) + " · " + e.message);
+            }
+          });
+        check(rows.length, side + " · no decision rows");
+        return rows;
+      }
+      function score(rows) {
+        const groups = new Map(),
+          keys = [];
+        let total = 0n,
+          best = 0n,
+          conflicts = 0;
+        for (const r of rows) {
+          const key = encode(r.input),
+            weight = BigInt(r.weight?.raw ?? 1);
+          total += weight;
+          if (!groups.has(key)) groups.set(key, { id: groups.size, counts: new Map() });
+          const g = groups.get(key);
+          keys.push(g.id);
+          g.counts.set(r.correct, (g.counts.get(r.correct) || 0n) + weight);
+        }
+        for (const { counts } of groups.values()) {
+          if (counts.size > 1) conflicts++;
+          let max = 0n;
+          for (const n of counts.values()) if (n > max) max = n;
+          best += max;
+        }
+        return {
+          keys,
+          rows: rows.length,
+          total,
+          best,
+          lost: total - best,
+          conflict_count: conflicts,
+          distinct: groups.size,
+        };
+      }
+      function analyze(data) {
+        const a = read(data.before, "Before"),
+          index = new Map(a.map((r, i) => [r.case, i]));
+        const map = new Map(read(data.after, "After").map((r) => [r.case, r]));
+        check(a.length === map.size, "Both files need the same case IDs");
+        const contract = (r) => {
+          const { observation, ...ctx } = r.input;
+          return encode([ctx, r.correct, r.weight ?? new Numeric("1")]);
+        };
+        const b = a.map((r) => {
+          const t = map.get(r.case);
+          check(t, "Missing case " + r.case + " in After");
+          check(
+            contract(r) === contract(t),
+            "Case " + r.case + " changed answer, weight or inputs outside observation",
+          );
+          return t;
+        });
+        const x = score(a),
+          y = score(b),
+          pairs = [],
+          counts = { resolved_pairs: 0, persistent_pairs: 0, new_pairs: 0 };
+        function status(i, j) {
+          if (i === j) return "Single";
+          if (a[i].correct === a[j].correct) return "Consistent";
+          const was = x.keys[i] === x.keys[j],
+            now = y.keys[i] === y.keys[j];
+          return was ? (now ? "Persistent" : "Resolved") : now ? "New" : "Distinct";
+        }
+        const covered = new Set(),
+          present = new Set();
+        const key = (i, j) => Math.min(i, j) * 501 + Math.max(i, j);
+        function add(i, j, meta = {}) {
+          if (present.has(key(i, j))) return;
+          present.add(key(i, j));
+          covered.add(i);
+          covered.add(j);
+          const kind = status(i, j);
+          pairs.push({ i, j, kind, control: !!meta.control, name: meta.name || a[i].case });
+        }
+        for (const pair of data.pairs || []) add(index.get(pair.cases[0]), index.get(pair.cases[1]), pair);
+        for (let i = 0; i < a.length; i++)
+          for (let j = i + 1; j < a.length; j++) {
+            const kind = status(i, j);
+            if (["Resolved", "Persistent", "New"].includes(kind)) {
+              counts[kind.toLowerCase() + "_pairs"]++;
+              add(i, j);
+            }
+          }
+        if (!data.pairs?.length) {
+          // Keep explicit control pairs, then adjacent rows for inspection only. All counts above are global.
+          const tagged = new Map();
+          a.forEach((r, i) => {
+            const name = r.meta?.pair;
+            if (typeof name === "string") {
+              if (!tagged.has(name)) tagged.set(name, []);
+              tagged.get(name).push(i);
+            }
+          });
+          for (const [name, group] of tagged)
+            if (group.length === 2) {
+              const [i, j] = group;
+              const control = group.every((k) => a[k].meta.control === true);
+              add(i, j, { name, control });
+              if (control) for (const p of pairs) if (p.i === i && p.j === j) p.control = true;
+            }
+          for (let i = 0; i < a.length; i += 2) {
+            const j = Math.min(i + 1, a.length - 1);
+            if (!covered.has(i) || !covered.has(j)) add(i, j);
+          }
+        }
+        if (data.expected) {
+          const actual = { ...counts };
+          for (const [d, v] of [
+            ["before", x],
+            ["after", y],
+          ])
+            for (const k of Object.keys(v)) actual[d + "_" + k] = String(v[k]);
+          for (const [k, v] of Object.entries(data.expected))
+            check(String(actual[k]) === v, "Python parity failed for " + k);
+        }
+        return { data, a, b, x, y, pairs, counts, status };
+      }
+      const sets = JSON.parse($("data").textContent),
+        initial = sets.length;
+      let current,
+        selected,
+        view = 0;
+      // Only trusted, recorded examples can create the guide's page schematics.
+      const lessons = [
+        {
+          dataset: "Development",
+          cases: ["seats-a", "seats-b"],
+          button: "tourSeats",
+          field: "disabled state",
+          origin: "Development · synthetic seat picker",
+          intro: "The available seat changes between pages. Can the agent tell which one to select?",
+          why: [
+            "Both pages send the same labels. Any fixed choice fails on one page.",
+            "The disabled flag now identifies the available seat. The correct actions stayed the same.",
+          ],
+        },
+        {
+          dataset: "MiniWoB++ / color",
+          cases: ["color-1", "color-4"],
+          button: "tourColors",
+          field: "background color",
+          origin: "MiniWoB++ · click-color · seeds 1 and 4",
+          intro: "The task asks for lime. The four boxes have empty text labels, and the target moves.",
+          why: [
+            "With position IDs and empty labels, each box looks the same across the two inputs.",
+            "Color now connects the word lime to box 1 in A and box 3 in B.",
+          ],
+        },
+        {
+          dataset: "MiniWoB++ / control",
+          cases: ["click-test-2-0", "click-test-2-1"],
+          button: "tourControl",
+          field: "coordinates",
+          origin: "MiniWoB++ · click-test-2 · seeds 0 and 1",
+          intro: "The buttons move, but the first action still clicks ONE. This is a negative control.",
+          why: [
+            "Action 1 works on both pages. Identical inputs alone do not create a conflict.",
+            "Coordinates distinguish the pages without improving the ceiling. Action 1 still works in both.",
+          ],
+        },
+      ];
+      let lesson = 0,
+        revealed = false;
+      function walkthrough() {
+        const item = lessons[lesson],
+          source = sets.find((d) => d.name === item.dataset);
+        check(source, "Missing guided data");
+        const { a, b } = analyze(source);
+        const indices = item.cases.map((key) => a.findIndex((r) => r.case === key));
+        check(
+          indices.every((i) => i >= 0),
+          "Missing guided pair",
+        );
+        const rows = indices.map((i) => (revealed ? b : a)[i]),
+          result = score(rows);
+        const identical = result.distinct === 1,
+          conflict = result.conflict_count > 0;
+        const baseline = score(indices.map((i) => a[i]));
+        lessons.forEach((d, i) => $(d.button).setAttribute("aria-pressed", i === lesson));
+        $("tourOrigin").textContent = item.origin;
+        $("tourTitle").textContent = rows[0].input.task;
+        $("tourIntro").textContent = item.intro;
+        $("tourCards").replaceChildren();
+        $("tourPayloads").replaceChildren();
+        rows.forEach((r, n) => {
+          const name = "World " + (n ? "B" : "A"),
+            card = element("article", undefined, "tour-card"),
+            top = element("header");
+          const answer = element("span", "Correct action", "correct");
+          answer.append(element("b", r.correct));
+          top.append(element("h2", name), answer);
+          card.append(top);
+          const scene = element("div", undefined, "scene");
+          scene.setAttribute("aria-label", "Page diagram");
+          const full = b[indices[n]].input.observation;
+          if (lesson === 2) {
+            const area = element("div", undefined, "play-area");
+            for (const f of full) {
+              const tag = element("span", f.label);
+              tag.style.left = f.left.raw + "px";
+              tag.style.top = Number(f.top.raw) - 50 + "px";
+              area.append(tag);
+            }
+            scene.append(area);
+          } else {
+            if (lesson === 1) scene.classList.add("swatches");
+            for (const f of full) {
+              const tile = element("figure");
+              if (lesson === 0) {
+                tile.append(
+                  element("div", f.id, "seat-icon" + (f.disabled ? " unavailable" : "")),
+                  element("figcaption", f.disabled ? "Disabled" : "Available"),
+                );
+              } else {
+                const square = element("span", undefined, "swatch");
+                square.style.backgroundColor = f.backgroundColor;
+                tile.append(square, element("figcaption", f.id + " · " + f.backgroundColor));
+              }
+              scene.append(tile);
+            }
+          }
+          const seen = element("div", undefined, "agent-summary");
+          seen.append(element("span", "Agent sees · ID and label", "kicker"));
+          for (const field of r.input.observation) {
+            const line = element("div");
+            line.append(element("span", field.id + " · " + JSON.stringify(field.label), "label-cell"));
+            if (revealed) {
+              const change =
+                lesson === 0
+                  ? "disabled=" + field.disabled
+                  : lesson === 1
+                    ? field.backgroundColor
+                    : "x=" + field.left.raw + " y=" + field.top.raw;
+              line.append(element("span", change, "signal"));
+            }
+            seen.append(line);
+          }
+          card.append(scene, seen);
+          $("tourCards").append(card);
+          const fullView = element("div");
+          fullView.append(element("h3", name), element("pre", encode(r.input, 0)));
+          $("tourPayloads").append(fullView);
+        });
+        $("tourReveal").textContent = (revealed ? "Hide " : "Reveal ") + item.field;
+        $("tourReveal").setAttribute("aria-pressed", revealed);
+        $("tourResult").dataset.clear = String(!conflict);
+        $("tourStatus").textContent =
+          (identical ? "Identical inputs" : "Distinct inputs") +
+          " · " +
+          (rows[0].correct === rows[1].correct ? "same answer" : "different answers");
+        $("tourWhy").textContent = item.why[+revealed];
+        $("tourScore").textContent = result.best + "/" + result.total;
+        $("tourPair").textContent = revealed
+          ? "Conflicting groups  " +
+            baseline.conflict_count +
+            " → " +
+            result.conflict_count +
+            "   ·   Pair ceiling  " +
+            baseline.best +
+            "/" +
+            baseline.total +
+            " → " +
+            result.best +
+            "/" +
+            result.total
+          : (conflict ? "1 conflicting group" : "0 conflicting groups") +
+            "   ·   Two equally weighted decisions";
+      }
+      function displayGuide(showGuide) {
+        $("guide").hidden = !showGuide;
+        $("workspace").hidden = showGuide;
+        $("headerActions").hidden = showGuide;
+        $("quick").setAttribute("aria-pressed", showGuide);
+        $("browse").setAttribute("aria-pressed", !showGuide);
+        if (showGuide) walkthrough();
+      }
+      lessons.forEach(
+        (d, i) =>
+          ($(d.button).onclick = () => {
+            lesson = i;
+            revealed = false;
+            $("tourInputs").open = false;
+            walkthrough();
+          }),
+      );
+      $("tourReveal").onclick = () => {
+        revealed = !revealed;
+        walkthrough();
+      };
+      $("quick").onclick = () => displayGuide(true);
+      $("browse").onclick = () => displayGuide(false);
+      $("tourLink").onclick = () => {
+        const item = lessons[lesson],
+          i = sets.findIndex((d) => d.name === item.dataset);
+        displayGuide(false);
+        $("dataset").value = i;
+        select(sets[i]);
+        const pair = current.pairs.find(
+          (p) => current.a[p.i].case === item.cases[0] && current.a[p.j].case === item.cases[1],
+        );
+        check(pair, "Recorded walkthrough pair is missing");
+        view = +revealed;
+        show(pair);
+        $("title").tabIndex = -1;
+        $("title").focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      };
+
+      function message(text) {
+        $("notice").textContent = text;
+      }
+      function addOption(sel, text, key) {
+        sel.add(new Option(text, key));
+      }
+      function dropdown() {
+        $("dataset").replaceChildren();
+        sets.forEach((d, i) => addOption($("dataset"), d.name, i));
+      }
+      function select(data, checked = false) {
+        const result = analyze(data);
+        current = result;
+        view = 0;
+        selected = null;
+        const { a, x, y, counts, pairs } = current;
+        $("fatal").textContent = "";
+        $("search").value = "";
+        $("filter").replaceChildren();
+        $("bound").textContent = x.best + "/" + x.total + " → " + y.best + "/" + y.total;
+        $("fixed").textContent = counts.resolved_pairs;
+        $("left").textContent = counts.persistent_pairs;
+        $("new").textContent = counts.new_pairs;
+        $("new").className = counts.new_pairs ? "New" : "";
+        $("metrics").textContent =
+          a.length +
+          " decisions · " +
+          x.distinct +
+          " → " +
+          y.distinct +
+          " distinct inputs · " +
+          x.conflict_count +
+          " → " +
+          y.conflict_count +
+          " conflicting groups";
+        for (const [key, name] of Object.entries({
+          All: "All comparisons",
+          Resolved: "Resolved",
+          Persistent: "Unresolved",
+          New: "New conflicts",
+          Control: "Controls",
+          Other: "Other cases",
+        })) {
+          const count = pairs.filter((p) => matches(p, key)).length;
+          if (count || key === "All") addOption($("filter"), name + " (" + count + ")", key);
+        }
+        for (const id of ["first", "second"]) {
+          $(id).replaceChildren();
+          a.forEach((r, i) => addOption($(id), r.case, i));
+        }
+        $("before").textContent = data.titles[0];
+        $("after").textContent = data.titles[1];
+        $("manual").open = false;
+        $("details").open = false;
+        filter();
+        message(
+          checked
+            ? "Checks passed · " + a.length + " rows" + (data.expected ? " · Matches Python results." : ".")
+            : data.pairs?.length
+              ? ""
+              : "All contradictory pairs are listed. Other rows use metadata or file order for inspection.",
+        );
+      }
+      function matches(p, f) {
+        return (
+          f === "All" ||
+          (f === "Control"
+            ? p.control
+            : f === "Other"
+              ? !["New", "Resolved", "Persistent"].includes(p.kind) && !p.control
+              : p.kind === f)
+        );
+      }
+      function filter() {
+        const query = $("search").value.toLowerCase(),
+          f = $("filter").value;
+        const rows = current.pairs.filter(
+          (p) =>
+            matches(p, f) &&
+            (!query ||
+              [
+                p.name,
+                ...[p.i, p.j].flatMap((i) => {
+                  const r = current.a[i];
+                  return [r.input.task, r.case, r.family || ""];
+                }),
+              ].some((s) => s.toLowerCase().includes(query))),
+        );
+        $("count").textContent = rows.length + " shown";
+        $("list").replaceChildren();
+        let offset = 0;
+        function batch() {
+          const next = rows.slice(offset, offset + 80);
+          offset += next.length;
+          for (const pair of next) {
+            const r = current.a[pair.i];
+            const btn = element("button", r.input.task.slice(0, 90));
+            const tag =
+              current.data.pairs?.length || pair.i === pair.j
+                ? pair.name
+                : [r.case, current.a[pair.j].case].join(" / ");
+            btn.append(
+              element("small", (pair.control ? "Control · " : "") + tag + " · " + pair.kind, pair.kind),
+            );
+            btn.onclick = () => show(pair);
+            btn.entry = pair;
+            $("list").append(btn);
+          }
+          if (offset < rows.length) {
+            const more = element("button", "Load more");
+            more.onclick = () => {
+              more.remove();
+              batch();
+            };
+            $("list").append(more);
+          }
+        }
+        batch();
+        $("detail").hidden = !rows.length;
+        if (rows.length) show(rows[0]);
+        else {
+          selected = null;
+          $("list").append(element("p", "No matching decisions.", "muted"));
+        }
+      }
+      function differences(a, b, path = "", out = []) {
+        if (out.length >= 40 || encode(a) === encode(b)) return out;
+        if (nested(a) && nested(b) && Array.isArray(a) === Array.isArray(b)) {
+          for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+            if (out.length >= 40) break;
+            differences(
+              Object.hasOwn(a, k) ? a[k] : undefined,
+              Object.hasOwn(b, k) ? b[k] : undefined,
+              path + "/" + k.replaceAll("~", "~0").replaceAll("/", "~1"),
+              out,
+            );
+          }
+        } else out.push({ path: path || "/", a, b });
+        return out;
+      }
+      function short(v) {
+        if (v === undefined) return "missing";
+        const s = encode(v);
+        return s.length > 180 ? s.slice(0, 175) + "…" : s;
+      }
+      function fields(pair) {
+        const { i, j, kind } = pair,
+          box = $("diff");
+        box.replaceChildren();
+        if (i === j) {
+          box.append(
+            element("h2", "One recorded decision"),
+            element("p", "Select a second case to compare two worlds."),
+          );
+          return;
+        }
+        const titles = {
+          Resolved: "What changed the decision?",
+          Persistent: "The conflict remains",
+          New: "The replacement loses a distinction",
+          Consistent: "Both answers agree",
+          Distinct: "The inputs are distinct",
+        };
+        const hints = {
+          Resolved:
+            "The new observation distinguishes these worlds. Check whether the signal is available at decision time.",
+          Persistent:
+            "Both observations still match. The answer differs. More state or a label review is needed.",
+          New: "These worlds require different answers. Only the earlier input separates them.",
+          Consistent: "A shared answer is compatible with either state.",
+          Distinct: "These two cases do not force conflicting actions under either representation.",
+        };
+        box.append(element("h2", titles[kind]), element("p", hints[kind], "muted"));
+        const source = kind === "New" ? current.a : current.b;
+        const changes = differences(source[i].input, source[j].input);
+        if (changes.length) {
+          box.append(element("small", (kind === "New" ? "Before" : "After") + " · differing fields · A / B"));
+          for (const d of changes)
+            box.append(element("code", d.path + "   " + short(d.a) + "  /  " + short(d.b)));
+          if (changes.length === 40)
+            box.append(element("small", "Showing up to 40 changes. See complete inputs below."));
+        }
+        const delta = differences(current.a[i].input.observation, current.b[i].input.observation);
+        if (delta.length) {
+          const added = delta.filter((d) => d.a === undefined),
+            removed = delta.filter((d) => d.b === undefined);
+          for (const [name, arr] of [
+            ["Added", added],
+            ["Removed", removed],
+          ])
+            if (arr.length)
+              box.append(element("p", name + " in A · " + arr.map((d) => d.path).join(", "), "muted"));
+        }
+        if (
+          kind === "Persistent" &&
+          current.data.pages &&
+          Object.hasOwn(current.data.pages, current.a[i].case)
+        ) {
+          const a = current.data.pages[current.a[i].case],
+            b = current.data.pages[current.a[j].case];
+          if (a === b)
+            box.append(
+              element(
+                "small",
+                "Both source pages are identical. A page field alone cannot distinguish these states.",
+              ),
+            );
+          else {
+            const det = element("details");
+            det.append(element("summary", "Compare omitted source markup"));
+            for (const page of [a, b]) det.append(element("pre", page));
+            box.append(det);
+          }
+        }
+      }
+      function observation(value, other) {
+        const body = element("div", undefined, "pad");
+        body.append(element("div", "Agent observation", "kicker"));
+        if (
+          Array.isArray(value) &&
+          value.length &&
+          value.length <= 12 &&
+          value.every((x) => object(x) && "id" in x)
+        ) {
+          value.forEach((item, i) => {
+            const line = element("div", undefined, "item");
+            for (const k of Object.keys(item)) {
+              const changed = encode(item[k]) !== encode(other?.[i]?.[k]);
+              line.append(element("span", k + " " + encode(item[k]), "token" + (changed ? " signal" : "")));
+            }
+            body.append(line);
+          });
+        } else body.append(element("pre", encode(value, 0)));
+        return body;
+      }
+      const fitPreview = new ResizeObserver((entries) => {
+        for (const { target: frame, contentRect } of entries) {
+          const width = Math.floor(contentRect.width);
+          if (!width || frame.previewWidth === width) continue;
+          frame.previewWidth = width;
+          // In-app zoom can produce an iframe viewport wider than its card.
+          const preview =
+            "<style>html{width:" +
+            width +
+            "px;max-width:100%}body{max-width:340px;margin:0 auto}button,input,a{max-width:100%}</style>";
+          frame.srcdoc = frame.pageText.replace("</head>", preview + "</head>");
+        }
+      });
+      function show(pair) {
+        fitPreview.disconnect();
+        selected = pair;
+        $("detail").hidden = false;
+        const { i, j, kind, control } = pair,
+          { data, a, b, x, y } = current,
+          rows = view ? b : a,
+          keys = view ? y.keys : x.keys;
+        for (const btn of $("list").children)
+          if (btn.entry) btn.setAttribute("aria-pressed", btn.entry === pair);
+        $("first").value = i;
+        $("second").value = j;
+        $("family").textContent = [a[i].family || "Imported trace", pair.name].filter(Boolean).join("  /  ");
+        $("state").textContent = (control ? "Control · " : "") + kind;
+        $("state").className = "tag " + kind;
+        $("title").textContent = a[i].input.task;
+        $("before").setAttribute("aria-pressed", !view);
+        $("after").setAttribute("aria-pressed", !!view);
+        const local = score(i === j ? [rows[i]] : [rows[i], rows[j]]);
+        $("identity").textContent =
+          i === j
+            ? "One input"
+            : (keys[i] === keys[j] ? "Identical inputs" : "Distinct inputs") +
+              " · " +
+              (a[i].correct === a[j].correct ? "same answer" : "different answers") +
+              " · ceiling " +
+              local.best +
+              "/" +
+              local.total;
+        $("worlds").replaceChildren();
+        $("inputs").replaceChildren();
+        for (const [k, other, name] of i === j
+          ? [[i, i, "A"]]
+          : [
+              [i, j, "A"],
+              [j, i, "B"],
+            ]) {
+          const r = rows[k],
+            card = element("article", undefined, "world");
+          const top = element("div", undefined, "row spread pad");
+          top.append(element("h3", "World " + name), element("span", "Correct → " + r.correct, "answer"));
+          card.append(top);
+          if (r.input.task !== a[i].input.task) card.append(element("p", r.input.task, "pad"));
+          if (data.pages && Object.hasOwn(data.pages, r.case)) {
+            const frame = element("iframe");
+            frame.setAttribute("sandbox", "");
+            frame.title = "Fixture " + name;
+            frame.tabIndex = -1;
+            frame.inert = true;
+            // Preview-only layout. Captures and exported documents keep their original bytes.
+            frame.pageText = data.pages[r.case];
+            fitPreview.observe(frame);
+            card.append(frame);
+          }
+          card.append(observation(r.input.observation, rows[other].input.observation));
+          $("worlds").append(card);
+          const details = element("div");
+          details.append(
+            element("small", name + " · " + r.case + " · weight " + (r.weight?.raw || "1")),
+            element("pre", encode(r.input, 0)),
+          );
+          $("inputs").append(details);
+        }
+        fields(pair);
+        const repro = data.repros?.[pair.name + "/" + (view ? "restored" : "labels")];
+        $("reduce").hidden = !repro;
+        $("savings").textContent = repro
+          ? repro.bytes_before + " → " + repro.bytes_after + " HTML bytes"
+          : "";
+        $("export").textContent = i === j ? "Export row JSONL" : "Export pair JSONL";
+      }
+      function save(name, txt) {
+        const link = element("a");
+        link.href = URL.createObjectURL(new Blob([txt], { type: "application/octet-stream" }));
+        link.download = name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        message("Prepared " + name + " · " + new TextEncoder().encode(txt).length + " bytes.");
+      }
+      $("export").onclick = () => {
+        const { i, j } = selected,
+          rows = view ? current.b : current.a;
+        save(
+          "blindspot-" + (view ? "after" : "before") + ".jsonl",
+          [...new Set([i, j])].map((k) => encode(rows[k]) + "\n").join(""),
+        );
+      };
+      $("reduce").onclick = () => {
+        const key = selected.name + "/" + (view ? "restored" : "labels");
+        save("blindspot-repro.json", JSON.stringify(current.data.repros[key], null, 2) + "\n");
+      };
+      $("inspect").onclick = () => {
+        const i = +$("first").value,
+          j = +$("second").value;
+        show(
+          current.pairs.find((p) => p.i === i && p.j === j) || {
+            i,
+            j,
+            kind: current.status(i, j),
+            name: "Manual selection",
+          },
+        );
+        $("title").scrollIntoView({ block: "nearest" });
+      };
+      $("before").onclick = () => {
+        view = 0;
+        show(selected);
+      };
+      $("after").onclick = () => {
+        view = 1;
+        show(selected);
+      };
+      $("filter").onchange = filter;
+      $("search").oninput = filter;
+      $("replay").onclick = () => {
+        try {
+          select(current.data, true);
+        } catch (e) {
+          $("fatal").textContent = e.message;
+        }
+      };
+      $("dataset").onchange = () => {
+        try {
+          select(sets[+$("dataset").value]);
+        } catch (e) {
+          $("fatal").textContent = e.message;
+        }
+      };
+      $("import").onclick = () => {
+        $("error").textContent = "";
+        $("dialog").showModal();
+      };
+      $("close").onclick = () => $("dialog").close();
+      $("example").onclick = () => {
+        const s = sets.find((d) => d.name === "Development");
+        for (const [id, key] of [
+          ["a", "before"],
+          ["b", "after"],
+        ]) {
+          $(id).value = s[key].split("\n").slice(0, 2).join("\n");
+          $("file" + id.toUpperCase()).value = "";
+        }
+        $("error").textContent = "";
+      };
+      for (const id of ["a", "b"]) {
+        const input = $("file" + id.toUpperCase());
+        input.onchange = async () => {
+          const f = input.files[0];
+          if (!f) return;
+          $(id).value = "";
+          $("apply").disabled = true;
+          try {
+            check(f.size <= 4194304, "File exceeds 4 MiB. Use the CLI.");
+            const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+              await f.arrayBuffer(),
+            );
+            check(text.trim(), "Empty trace file");
+            $(id).value = text;
+            $("error").textContent = "";
+          } catch (e) {
+            $("error").textContent = e.message;
+            input.value = "";
+          } finally {
+            $("apply").disabled = false;
+          }
+        };
+        $(id).oninput = () => {
+          input.value = "";
+        };
+      }
+      $("apply").onclick = () => {
+        try {
+          const first = $("a").value,
+            second = $("b").value;
+          const data = {
+            name: "Imported traces",
+            before: first,
+            after: second || first,
+            titles: second ? ["Before", "After"] : ["Input", "Same input"],
+          };
+          select(data);
+          sets[initial] = data;
+          dropdown();
+          $("dataset").value = initial;
+          $("dialog").close();
+          message("Validated locally. Other rows use metadata or file order for inspection.");
+        } catch (e) {
+          $("error").textContent = e.message;
+        }
+      };
+      try {
+        dropdown();
+        select(sets[0]);
+        displayGuide(sets[0].name === "Development" && location.hash !== "#explorer");
+      } catch (e) {
+        $("fatal").textContent = e.message;
+      }
+    </script>
+  </body>
+</html>
